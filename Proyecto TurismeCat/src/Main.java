@@ -67,4 +67,23 @@ public class Main {
             }
         }
     }
+    //He creado aquí los metodos para que no salgan errores aunq esten vacios.
+    public static void PuntoOrigenDestino(String nombre) {
+        //Metodo en Español
+    }
+    public static void HoraActual() {
+        //Metodo en Español
+    }
+    public static void RecomendacionVehiculo(boolean extraNoche) {
+        //Metodo en Español
+    }
+    public static void EleccionRiders(String nombre) {
+        //Metodo en Español
+    }
+    public static void MensajeDespedida(String nombre) {
+        //Metodo en Español
+    }
+    public static void PuntoRecomendacionDestino(String nombre) {
+        //Metodo en Español
+    }
 }
