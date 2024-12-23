@@ -11,5 +11,60 @@ public class Main {
 
         //Variable Boleana
         boolean opcionValida = false;
+
+        while (!opcionValida) {
+
+            System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1.Viaje Planeado..." +
+                    "\n2.Necesito recomendación...\n3.Retroceder...\n4.Salir...");
+
+            opcion = scanner.nextInt();
+
+            switch (opcion) {
+                case 1:
+
+                    PuntoOrigenDestino(nombre);
+                    System.out.println();
+                    HoraActual();
+                    System.out.println();
+                    RecomendacionVehiculo(extraNoche);
+                    System.out.println();
+                    EleccionRiders(nombre);
+                    System.out.println();
+                    MensajeDespedida(nombre);
+                    opcionValida = true; //Cuando el valor es correcto actua como salida.
+                    break;
+
+                case 2:
+
+                    PuntoRecomendacionDestino(nombre);
+                    System.out.println();
+                    HoraActual();
+                    System.out.println();
+                    RecomendacionVehiculo(extraNoche);
+                    System.out.println();
+                    EleccionRiders(nombre);
+                    System.out.println();
+                    MensajeDespedida(nombre);
+                    opcionValida = true;
+                    break;
+
+                case 3:
+
+                    //Metodo de Retroceder
+
+                    opcionValida = true;
+                    break;
+
+                case 4:
+                    MensajeDespedida(nombre);
+                    opcionValida = true;
+                    break;
+
+                default:
+
+                    System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
+                    break;
+            }
+        }
     }
 }
