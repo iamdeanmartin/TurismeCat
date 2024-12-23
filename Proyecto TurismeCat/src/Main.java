@@ -72,4 +72,22 @@ public class Main {
             }
         }
     }
+
+    //He creado aquí los metodos para que no salgan errores aunq esten vacios.
+    public static void MenuPrincipal(String nombre, boolean extraNoche) {
+        //Metodo en Español
+    }
+
+    public static void MenuPrincipalCatalan(String nom, boolean extraNoche) {
+        //Metodo en Catalan
+    }
+
+    public static void InitialMenu(String name, boolean extraNoche) {
+        //Metodo en Inglés
+    }
+
+
+    public static void MensajeDespedida(String nombre) {
+        //Metodo en Español
+    }
 }
