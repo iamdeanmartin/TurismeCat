@@ -3,9 +3,21 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
     }
-    //Metodo Punto Origen
+    //METODO 2
     public static void PuntoOrigenDestino (String nombre) {//Metodo en Español
+
+        //Variable String
+        String localizacionPuntoOrigen = "";
+        String localizacionPuntoDestino = "";
+
+        //Variable Boleana
+        boolean confirmado = false;
+        boolean confirmado2 = false;
+
         Scanner scanner = new Scanner(System.in);
+
+        //Ver como hacer para que al usuario no se le complique la introducción de la localización.
+
         String[] localizacionesBarcelona = {"La Sagrada Família","Parc Güell","Casa Batlló","La Pedrera", "Passeig de Gràcia",
                 "Museu Picasso","Palau de la Música Catalana","Parc de la Ciutadella","Montjuïc",
                 "Plaça de Catalunya","La Rambla","Castell de Montjuïc","Museu Nacional d'Art de Catalunya",
@@ -19,19 +31,16 @@ public class Main {
                 "La Rambla del Raval","Arc de Triomf","Parc de Collserola","Estadi Camp Nou","Casa Amatller",
                 "Palau de les Arts Reina Sofía","Plaça de Toros Monumental","Museu del Futbol Club Barcelona"
         };
-        String localizacionPuntoOrigen = "";
-        String localizacionPuntoDestino = "";
+
         System.out.println("Señor/a" + nombre + "introduzca donde se encuentra ahora mismo...");
 
-        boolean confirmado = false;
-
-        while (!confirmado) {
+        while (!confirmado) { //El programa confirma que la localización se encuentra en la matriz
             localizacionPuntoOrigen = scanner.nextLine();
             boolean encontrado = false;
             for (int i = 0; i < localizacionesBarcelona.length; i++) {
                 if (localizacionesBarcelona[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
                     encontrado = true;
-                    break; 
+                    break;
                 }
             }
             if (encontrado) {
@@ -43,7 +52,6 @@ public class Main {
         }
         System.out.println();
         System.out.println("Ahora introduzca a donde quiere ir...");
-        boolean confirmado2 = false;
         while (!confirmado2) {
             localizacionPuntoDestino = scanner.nextLine();
             boolean encontrado = false;
