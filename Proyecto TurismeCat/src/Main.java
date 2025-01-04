@@ -6,13 +6,16 @@ public class Main {
     //Metodo Menu Principal
     public static void MenuPrincipal(String nombre) {
         Scanner scanner = new Scanner(System.in);
-        //Inicio Variables
+        //Variable Numerica
         int opcion = 0;
-        //Final Variables
+
+        //Variable Boleana
         boolean opcionValida = false;
 
         while (!opcionValida) {
-            System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1. Viaje Planeado...\n2. Necesito recomendación...\n3. Retroceder...\n4. Salir...");
+            System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1. Viaje Planeado..." +
+                    "\n2. Necesito recomendación...\n3. Retroceder...\n4. Salir...");
+
             opcion = scanner.nextInt();
 
             switch (opcion) {
@@ -26,7 +29,7 @@ public class Main {
                     EleccionRiders(nombre);
                     System.out.println();
                     MensajeDespedida(nombre);
-                    opcionValida = true; // Exit the loop once a valid option is chosen
+                    opcionValida = true; // Cuando el valor es correcto actua como salida
                     break;
 
                 case 2:
@@ -39,18 +42,18 @@ public class Main {
                     EleccionRiders(nombre);
                     System.out.println();
                     MensajeDespedida(nombre);
-                    opcionValida = true; // Exit the loop once a valid option is chosen
+                    opcionValida = true;
                     break;
 
                 case 3:
-                    // You can add functionality for the "Retroceder" option here
-                    // For now, just break out of the loop
+                    //METODO DE RETROCEDER
+
                     opcionValida = true;
                     break;
 
                 case 4:
                     System.out.println("Muchísimas gracias por haber trabajado con nosotros " + nombre + ".\nEsperamos volver a proporcionarle nuestros servicios muy pronto...");
-                    opcionValida = true; // Exit the loop once the user chooses to exit
+                    opcionValida = true;
                     break;
 
                 default:
