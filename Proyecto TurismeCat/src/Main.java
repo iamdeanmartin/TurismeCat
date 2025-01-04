@@ -52,12 +52,12 @@ public class Main {
                     break;
 
                 case 4:
-                    System.out.println("Thank you so much for working with us," + name +".\nWe hope to offer our services to you again very soon...");
+                    MessageFarewell(name);
                     validOption = true;
                     break;
 
                 default:
-                    System.out.println("Invalid option. Please choose a valid option (1-4).");
+                    System.out.println("ERROR!! Please choose a valid option...");
                     break;
             }
         }
