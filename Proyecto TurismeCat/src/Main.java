@@ -3,8 +3,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
     }
-    //Metodo Menu Principal
-    public static void MenuPrincipal(String nombre) {
+    //METODO. 1
+    public static void MenuPrincipal(String nombre) { //Metodo en Español
         Scanner scanner = new Scanner(System.in);
         //Variable Numerica
         int opcion = 0;
@@ -52,12 +52,12 @@ public class Main {
                     break;
 
                 case 4:
-                    System.out.println("Muchísimas gracias por haber trabajado con nosotros " + nombre + ".\nEsperamos volver a proporcionarle nuestros servicios muy pronto...");
+                    MensajeDespedida(nombre);
                     opcionValida = true;
                     break;
 
                 default:
-                    System.out.println("Opción no válida. Por favor, elija una opción válida.");
+                    System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
                     break;
             }
         }
