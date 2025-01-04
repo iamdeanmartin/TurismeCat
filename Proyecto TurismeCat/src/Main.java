@@ -18,7 +18,8 @@ public class Main {
 
         //Ver como hacer para que al usuario no se le complique la introducción de la localización.
 
-        String[] localizacionesBarcelona = {"La Sagrada Família","Parc Güell","Casa Batlló","La Pedrera", "Passeig de Gràcia",
+        String[] localizacionesBarcelona = { //Almacenamos las localizaciones aceptadas por el programa.
+                "La Sagrada Família","Parc Güell","Casa Batlló","La Pedrera", "Passeig de Gràcia",
                 "Museu Picasso","Palau de la Música Catalana","Parc de la Ciutadella","Montjuïc",
                 "Plaça de Catalunya","La Rambla","Castell de Montjuïc","Museu Nacional d'Art de Catalunya",
                 "Església de Santa Maria del Mar","El Barri Gòtic","Parc del Laberint d'Horta","Plaça Espanya","Museu d'Història de Barcelona",
@@ -32,7 +33,7 @@ public class Main {
                 "Palau de les Arts Reina Sofía","Plaça de Toros Monumental","Museu del Futbol Club Barcelona"
         };
 
-        System.out.println("Señor/a" + nombre + "introduzca donde se encuentra ahora mismo...");
+        System.out.println(nombre + "introduzca donde se encuentra ahora mismo...");
 
         while (!confirmado) { //El programa confirma que la localización se encuentra en la matriz
             localizacionPuntoOrigen = scanner.nextLine();
@@ -47,7 +48,7 @@ public class Main {
                 System.out.println("Lugar válido, has elegido" + localizacionPuntoOrigen);
                 confirmado = true;
             } else {
-                System.out.println("Lugar no encontrado por el sistema, intentelo de nuevo...");
+                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
             }
         }
         System.out.println();
