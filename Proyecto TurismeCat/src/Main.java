@@ -8,9 +8,9 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        //Inicio Variable
+        //Variable Numérica
         int opcion = 0;
-        //Final Variables
+        //Variable Boleana
         boolean opcionValida = false;
 
         while (!opcionValida) {
@@ -31,7 +31,7 @@ public class Main {
                     EleccioRider(nom);
                     System.out.println();
                     MissatgeAcomiadament(nom);
-                    opcionValida = true; //Valid option selected, exit loop
+                    opcionValida = true;
                     break;
 
                     case 2:
@@ -45,19 +45,21 @@ public class Main {
                         EleccioRider(nom);
                         System.out.println();
                         MissatgeAcomiadament(nom);
-                        opcionValida = true; //Valid option selected, exit loop
+                        opcionValida = true;
                         break;
 
                     case 3:
-                        // Add functionality for "Retrocedir" here if needed
-                        opcionValida = true; // Assuming this is a valid option to exit the loop
+
+                        //METODO DE RETROCEDER
+
+                        opcionValida = true;
                         break;
 
                 case 4:
 
                         System.out.println("Moltes gràcies per haver treballat amb nosaltres, "+ nom +
                         ".\nEsperem poder tornar a oferir-vos els nostres serveis molt aviat...");
-                        opcionValida = true; //Valid option selected, exit loop
+                        opcionValida = true; 
                         break;
 
                     default:
