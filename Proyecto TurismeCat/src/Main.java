@@ -4,16 +4,17 @@ public class Main {
     public static void main(String[] args) {
     }
     //Metodo Menu Principal en Inglés
-    public static void InitialMenu(String name) {
+    public static void InitialMenu(String name) { //Metodo en Inglés
         Scanner scanner = new Scanner(System.in);
-        //Start Variables
+        //Variable Numérica
         int opcion = 0;
-        //End Variables
-        boolean validOption = false; //Flag to check if option is valid
+        //Variable Boleana
+        boolean validOption = false;
 
         while (!validOption) {
-            //Display menu options
-            System.out.println("Choose the desired option from the available ones (1-4):\n1. Planned Trip... \n2. I need a recommendation... \n3. Go to back...\n4. Exit...");
+
+            System.out.println("Choose the desired option from the available ones (1-4):\n1. Planned Trip... \n" +
+                    "2. I need a recommendation... \n3. Go to back...\n4. Exit...");
             opcion = scanner.nextInt();
 
             switch (opcion) {
@@ -27,7 +28,7 @@ public class Main {
                     RiderChoise(name);
                     System.out.println();
                     MessageFarewell(name);
-                    validOption = true; //Exit loop after a valid option
+                    validOption = true;
                     break;
 
                 case 2:
@@ -40,21 +41,22 @@ public class Main {
                     RiderChoise(name);
                     System.out.println();
                     MessageFarewell(name);
-                    validOption = true; //Exit loop after a valid option
+                    validOption = true;
                     break;
 
                 case 3:
-                    //Code for option 3 (Go back)
-                    validOption = true; //Exit loop after a valid option
+
+                    //METODO DE RETROCEDER
+
+                    validOption = true;
                     break;
 
                 case 4:
                     System.out.println("Thank you so much for working with us," + name +".\nWe hope to offer our services to you again very soon...");
-                    validOption = true; //Exit loop after a valid option
+                    validOption = true;
                     break;
 
                 default:
-                    // If the option is invalid, ask again
                     System.out.println("Invalid option. Please choose a valid option (1-4).");
                     break;
             }
