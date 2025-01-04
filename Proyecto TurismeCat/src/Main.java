@@ -57,13 +57,12 @@ public class Main {
 
                 case 4:
 
-                        System.out.println("Moltes gràcies per haver treballat amb nosaltres, "+ nom +
-                        ".\nEsperem poder tornar a oferir-vos els nostres serveis molt aviat...");
-                        opcionValida = true; 
+                        MissatgeAcomiadament(nom);
+                        opcionValida = true;
                         break;
 
                     default:
-                        System.out.println("Opció no vàlida. Si us plau. trieu una opció vàlida.");
+                        System.out.println("ERROR!! Si us plau, trieu una opció vàlida...");
                         break;
             }
         }
