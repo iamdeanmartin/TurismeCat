@@ -69,22 +69,22 @@ public class Main {
     }
 
 //He creado aquí los metodos para que no salgan errores aunq esten vacios.
-    public static void PuntOrigenDesti(String nombre) {
+    public static void PuntOrigenDesti(String nom) {
         //Metodo en Catalan
     }
     public static void HoraActualCatala() {
         //Metodo en Catalan
     }
-    public static void RecomenacioVehicle(String nombre) {
+    public static void RecomenacioVehicle(String nom) {
         //Metodo en Catalan
     }
-    public static void EleccioRider(String nombre) {
+    public static void EleccioRider(String nom) {
         //Metodo en Catalan
     }
-    public static void MissatgeAcomiadament(String nombre) {
+    public static void MissatgeAcomiadament(String nom) {
         //Metodo en Catalan
     }
-    public static void PuntRecomenacioDesti(String nombre) {
+    public static void PuntRecomenacioDesti(String nom) {
         //Metodo en Catalan
     }
 }
