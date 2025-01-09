@@ -1,45 +1,45 @@
-//Metodo en español
-public static void RecomendacionVehiculo(String nombre) {
-    Scanner scanner = new Scanner(System.in);
-    // Inicio Variables
-    int opcion = 0;
-    int precioBase = 0; //De nuevo hemos de mirar como hacer para calcular esto
-    String[] vehiculos = {"Comfort", "Eco", "XL", "Premium", "Inclusivo"};
-    int indiceElegido = 0;
-    boolean confirmado = false;
-    String Confirmacion = "";
+public static void RecomendacionVehiculo() { //Metodo en Español
 
-    //Variables de extras
+    Scanner scanner = new Scanner(System.in);
+
+    // Variables Numéricas
+    int opcion = 0;
+    int precioBase = 0;
+    int indiceElegido = 0;
     int extraComfort = 9;
     int extraEco = 7;
     int extraXL = 15;
     int extraPremium = 20;
     int extraInclusivo = 12;
     double plusNocturnidad = 2.63;
-    double extraSeleccionado = 0; //Aquí según lo elegido se le agrega a la variable un valor para luego la muestra de información por pantalla.
-    // Fin Variables
+    double extraSeleccionado = 0;
 
-    // Inicio Metodo
-    System.out.println("Por favor " + nombre + ", escoja con qué vehículo quiere viajar (1-5):");
+    //Variabes String
+    String[] vehiculos = {"Comfort", "Eco", "XL", "Premium", "Inclusivo"};
+    String Confirmacion = "";
+
+    //Variable Boleana
+    boolean confirmado = false;
+
+
+    System.out.println("Escoge con qué vehículo quieres viajar (1-5):");
+
     while (!confirmado) {
-        //Hay que ver como hacer para en el precio del vehiculo meter la variable de incremento de nocturnidad para cuando lo hay.
-        //Hay que saber como hacer para que en el preciovehiculo se conecte el precio base segun kilometros de gasto y gawsolina y despues meterle la variable de subida de precio por cada opcion.
+
         System.out.println("1. Comfort " + (precioBase + extraComfort) + "$");
         System.out.println("2. Eco " + (precioBase + extraEco) + "$");
         System.out.println("3. XL (Con capacidad máxima para 8 personas) " + (precioBase + extraXL) + "$");
         System.out.println("4. Premium " + (precioBase + extraPremium) + "$");
         System.out.println("5. Inclusivo (Habilitado para gente con movilidad reducida) " + (precioBase + extraInclusivo) + "$");
 
-        // Validación para asegurar que el usuario elige una opción válida
         while (opcion < 1 || opcion > 5) {
             opcion = scanner.nextInt();
             if (opcion < 1 || opcion > 5) {
-                System.out.println("Opción no válida. Intente de nuevo.");
+                System.out.println("Opción no válida. Intenta de nuevo...");
             }
         }
 
-        scanner.nextLine(); // Limpiamos el buffer para que el programa funcione correctamente después de leer un número
-        //Hemos de mirar como hacer para que el buffer se siga limpiando pero no haga uns salto de linea
+        scanner.nextLine();
 
         indiceElegido = opcion - 1;
 
@@ -61,24 +61,25 @@ public static void RecomendacionVehiculo(String nombre) {
                 break;
         }
 
-        // Aquí simplemente se accede al vehículo correspondiente por el índice
-        indiceElegido = opcion - 1; // El índice del array comienza en 0, por eso restamos 1 a la opción
-        System.out.println("\nHa elegido viajar con la opción: " + vehiculos[indiceElegido] + "\nPrecio Base.......... " + precioBase + "\nPrecio opción.......... " + extraSeleccionado + "\n+ Precio Nocturnidad.......... " + plusNocturnidad);
 
-        // Confirmación de la elección
-        System.out.println("¿Está seguro/a de su elección? (si/no): ");
+        indiceElegido = opcion - 1;
 
-        while (!confirmado) { //Nos aseguramos que la opción escogida es la deseada.
+        System.out.println("\nHas elegido viajar con la opción: " + vehiculos[indiceElegido] + "\nPrecio Base.......... "
+                + precioBase + "\nPrecio opción.......... " + extraSeleccionado + "\n+ Precio Nocturnidad.......... " + plusNocturnidad);
+
+
+        System.out.println("¿Estás seguro/a de tu elección? (si/no): ");
+
+        while (!confirmado) {
             Confirmacion = scanner.nextLine();
-            if (Confirmacion.equalsIgnoreCase("si")) { // Si escribe mayúsculas o minúsculas da igual
+            if (Confirmacion.equalsIgnoreCase("si")) {
                 confirmado = true;
             } else if (Confirmacion.equalsIgnoreCase("no")) {
-                System.out.println("Ha cancelado la elección. Elija nuevamente.");
+                System.out.println("Has cancelado la elección. Elige nuevamente...");
                 break;
-            } else { // En el caso de que no se ingrese 'si' o 'no', se repite la confirmación
-                System.out.println("Por favor, ingrese 'si' para confirmar o 'no' para cancelar.");
+            } else {
+                System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar...");
             }
         }
     }
-    // Fin Metodo
 }
