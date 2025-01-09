@@ -11,6 +11,7 @@ public static void vehicleRecomendation() {  //Metodo en ingles
     int extraPremium = 20;
     int extraInclusivo = 12;
     double plusNocturnidad = 2.63;
+    double total = 0;
     double extraSeleccionado = 0;
 
     // Variables String
@@ -19,11 +20,15 @@ public static void vehicleRecomendation() {  //Metodo en ingles
 
     // Variable boleana
     boolean confirmado = false;
-
+    boolean extraNoche = ActualTime();
 
     System.out.println("Choose the vehicle you want to travel with (1-5):");
 
     while (!confirmado) {
+
+        total = 0;
+        opcion = 0;
+        extraSeleccionado = 0;
 
         System.out.println("1. Comfort " + (precioBase + extraComfort) + "$");
         System.out.println("2. Eco " + (precioBase + extraEco) + "$");
@@ -60,12 +65,30 @@ public static void vehicleRecomendation() {  //Metodo en ingles
                 break;
         }
 
-        indiceElegido = opcion - 1;
+        if (extraNoche) {
+            total += plusNocturnidad;
+        }
 
-        System.out.println("\nYou have chosen to travel with the option: " + vehiculos[indiceElegido]
-                + "\nBase price.......... " + precioBase + "\nOption price.......... "
-                + extraSeleccionado + "\n+ Night surcharge.......... " + plusNocturnidad);
+        total += precioBase;
+        total += extraSeleccionado;
 
+        total = Math.round(total * 100.0) / 100.0;
+
+        if (extraNoche) {
+            indiceElegido = opcion - 1;
+
+            System.out.println("\nYou have chosen to travel with the option: " + vehiculos[indiceElegido]
+                    + "\nBase price.......... " + precioBase + "$\nOption price.......... "
+                    + extraSeleccionado + "$\nNight surcharge.......... " + plusNocturnidad + "$\nTotal.......... "+ total +"$");
+        }
+        else {
+            indiceElegido = opcion - 1;
+
+            System.out.println("\nYou have chosen to travel with the option: " + vehiculos[indiceElegido]
+                    + "\nBase price.......... " + precioBase + "$\nOption price.......... "
+                    + extraSeleccionado + "$\nTotal.......... "+ total +"$");
+
+        }
 
         System.out.println("Are you sure about your choice? (yes/no): ");
 
