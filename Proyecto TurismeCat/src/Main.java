@@ -1,19 +1,19 @@
-public static void OriginPointDestination(String name) {  //Metodo en ingles
+public static void OriginPointDestination() {  /**Metodo en ingles*/
 
-    // Variables de localización
+    /**Variables de localización*/
     String localizacionPuntoOrigen = "";
     String localizacionPuntoDestino = "";
 
-    // Variables booleanas
+    /**Variables booleanas*/
     boolean confirmado = false;
     boolean confirmado2 = false;
 
-    // Variable numérica
-    int opcion = 0;
+    /**Variable numérica*/
+    int opcion;
 
     Scanner scanner = new Scanner(System.in);
 
-    //Variable String
+    /**Variable String*/
     String[] ocio = {
             "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
             "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -47,11 +47,9 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
                 }
 
-                while(!confirmado) {
+                while (!confirmado) {
 
                     localizacionPuntoOrigen = scanner.nextLine();
-
-                    confirmado = false;
 
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
                         if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
@@ -72,17 +70,14 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + zonasNaturales[i]);
                 }
 
-                while(!confirmado) {
+                while (!confirmado) {
 
                     localizacionPuntoOrigen = scanner.nextLine();
-
-                    confirmado = false;
-
 
                     for (int i = 0; i < zonasNaturales.length; i++) {
                         if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
                             confirmado = true;
-                            System.out.println("Valid location, you have chosen: "  + localizacionPuntoOrigen);
+                            System.out.println("Valid location, you have chosen: " + localizacionPuntoOrigen);
                             break;
                         }
                     }
@@ -100,8 +95,6 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
 
                 while (!confirmado) {
                     localizacionPuntoOrigen = scanner.nextLine();
-
-                    confirmado = false;
 
                     for (int i = 0; i < ocio.length; i++) {
                         if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
@@ -136,15 +129,13 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
                 }
 
-                while(!confirmado2) {
+                while (!confirmado2) {
 
                     localizacionPuntoDestino = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
                         System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
-                    }
-                    else {
-                        confirmado2 = false;
+                    } else {
 
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
                             if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
@@ -168,16 +159,13 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + zonasNaturales[i]);
                 }
 
-                while(!confirmado2) {
+                while (!confirmado2) {
 
                     localizacionPuntoOrigen = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
                         System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
                     } else {
-
-                        confirmado2 = false;
-
 
                         for (int i = 0; i < zonasNaturales.length; i++) {
                             if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
@@ -206,9 +194,7 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
                         System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
-                    }
-                    else {
-                        confirmado2 = false;
+                    } else {
 
                         for (int i = 0; i < ocio.length; i++) {
                             if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
