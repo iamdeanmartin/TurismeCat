@@ -1,8 +1,15 @@
-//Metodo en catalan
-public static void PuntOrigenDesti (String nom) {
+public static void PuntOrigenDesti (String nom) { //Metodo en catalan
+
+    //Variable String
+    String localizacionPuntoOrigen = "";
+    String localizacionPuntoDestino = "";
+
+    //Variable Boleana
+    boolean confirmado = false;
+    boolean confirmado2 = false;
+
     Scanner scanner = new Scanner(System.in);
 
-    // Lista de localizaciones en Barcelona
     String[] localizacionesBarcelona = {
             "La Sagrada Família", "Parc Güell", "Casa Batlló", "La Pedrera",
             "Museu Picasso", "Palau de la Música Catalana", "Parc de la Ciutadella", "Montjuïc",
@@ -18,23 +25,17 @@ public static void PuntOrigenDesti (String nom) {
             "Palau de les Arts Reina Sofía", "Plaça de Toros Monumental", "Museu del Futbol Club Barcelona"
     };
 
-    String localizacionPuntoOrigen = "";
-    String localizacionPuntoDestino = "";
     System.out.println("Señor/a " + nom + " introdueixi on está ara mateix...");
-
-    boolean confirmado = false;
 
     while (!confirmado) {
         localizacionPuntoOrigen = scanner.nextLine();
         boolean encontrado = false;
-
         for (int i = 0; i < localizacionesBarcelona.length; i++) {
             if (localizacionesBarcelona[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
                 encontrado = true;
                 break;
             }
         }
-
         if (encontrado) {
             System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
             confirmado = true;
@@ -42,10 +43,11 @@ public static void PuntOrigenDesti (String nom) {
             System.out.println("Lloc no trobat pel sistema, intenti-ho de nou...");
         }
     }
+
     System.out.println();
+
     System.out.println("Ara introdueixi on vol anar...");
 
-    boolean confirmado2 = false;
     while (!confirmado2) {
         localizacionPuntoDestino = scanner.nextLine();
         boolean encontrado = false;
@@ -62,5 +64,4 @@ public static void PuntOrigenDesti (String nom) {
             System.out.println("Lloc no trobat pel sistema, intenti-ho de nou...");
         }
     }
-
 }
