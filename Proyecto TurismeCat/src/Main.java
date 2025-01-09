@@ -1,26 +1,32 @@
-//Metodo en catalan
-public static void HoraActualCatala() {
-    Scanner scanner = new Scanner(System.in);
-    //Inici Variables
-    int hora = 0;
-    double IncrementoNocturnitat = 2.63; //Aquí es guarda l'extra per nocturnitat ja calculat.
-    boolean HoraCorrecta = false; //Creem aquest booleà per a la condició del bucle do-while.
-    //Final Variables
+public static boolean HoraActualCatala() { //Metodo en catalan
 
-    //Inici Mètodes
-    System.out.println("Si us plau, introdueixi l'hora de la sol·licitud del servei...");
+    Scanner scanner = new Scanner(System.in);
+
+    //Variable Numérica
+    int hora = 0;
+    double IncrementoNocturnitat = 2.63;
+
+    //Variable Boleana
+    boolean HoraCorrecta = false;
+    boolean extraNoche = false;
+
+    System.out.println("Si us plau, introdueix l'hora de la sol·licitud del servei...");
 
     do {
         hora = scanner.nextInt();
-        if (hora > 23 || hora < 0) { //El if fa de condicional per a un valor d'hora incorrecte.
-            System.out.println("¡¡L'hora introduïda és incorrecta!! Torni-ho a intentar...");
-        } else if (hora >= 22 || hora < 6) { // Aquí es mostra l'increment de nocturnitat.
+        if (hora > 23 || hora < 0) {
+            System.out.println("¡¡L'hora introduïda és incorrecta!! Torna-ho a intentar...");
+        }
+        else if (hora >= 22 || hora < 6) {
             HoraCorrecta = true;
-            System.out.println("A vostè se li afegiran " + IncrementoNocturnitat + " $\ndebido al plus de nocturnitat.");
-        } else { // Condició en cas d'una hora no considerada com a nocturnitat.
-            System.out.println("A vostè no se li aplicarà la tarifa nocturna.");
+            extraNoche = true;
+            System.out.println("S'hi afegiràn " + IncrementoNocturnitat + "$ degut al plus de nocturnitat...");
+        }
+        else {
+            System.out.println("No s'aplicarà la tarifa nocturna...");
             HoraCorrecta = true;
         }
     } while (!HoraCorrecta);
-    //Final Mètode
+
+    return extraNoche;
 }
