@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/24-25-pr-ctica-i-dean-martin-y-pol-gonzalez.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" />
-    </list>
+    <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="OriginPointDestination - v1.1.2 beta" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -20,7 +13,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="prueba1" />
+        <entry key="$PROJECT_DIR$" value="1.-MenuPrincipal" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -36,7 +29,6 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -46,6 +38,21 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="24-25-pr-ctica-i-dean-martin-y-pol-gonzalez" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="24-25-pr-ctica-i-dean-martin-y-pol-gonzalez" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -74,5 +81,32 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="OriginPointDestination - v1.0.1 beta" />
+    <MESSAGE value="OriginPointDestination - v1.0.2 beta" />
+    <MESSAGE value="OriginPointDestination - v1.1.0 beta" />
+    <MESSAGE value="OriginPointDestination - v1.1.1 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.0.1 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.0.2 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.0.3 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.1.0 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.1.1 beta" />
+    <MESSAGE value="Explicación: se pide al usuario la hora en la que se encuentra y a partir de eso se compara con un if-else si la hora ha sido puesta correctamente y se avisa al usuario, si pertenece a la franja nocturna se le informa agrega al precio el incremento de nocturnidad, sino no se le aplica HoraActual - v.1.0.0 beta" />
+    <MESSAGE value="&#10;Se agregan comentarios para la fácil comprensión y se cambia de lugar la generación de variables para que sea mas fácil de encontrar&#10;HoraActual - v.1.0.1 beta" />
+    <MESSAGE value="Se agrega un comentario y se modifican algunos sout&#10;HoraActual - v.1.0.2 beta" />
+    <MESSAGE value="Se cambia el método de void a boolean ya que se ha de devolver la variable para utilizar en RecomendacionVehiculo, se ordena las variables por su tipo, se agrega la variable extraNoche y se convierte en true cuando la hora forma parte del horario nocturno.&#10;HoraActual - v.1.1.0 beta" />
+    <MESSAGE value="Código depurado y optimizado.&#10;HoraActual - v.1.1.1 beta" />
+    <MESSAGE value="HoraActualCatala - v1.0.0 beta" />
+    <MESSAGE value="HoraActualCatala - v1.1.0 beta" />
+    <MESSAGE value="HoraActualCatala - v1.1.1 beta" />
+    <MESSAGE value="ActualTime - v1.0.0 beta" />
+    <MESSAGE value="ActualTime - v1.1.0 beta" />
+    <MESSAGE value="ActualTime - v1.1.1 beta" />
+    <MESSAGE value="HoraActual - v1.1.1 beta" />
+    <MESSAGE value="Código actualizado y depurado. PuntoOrigenDestino - v1.1.2 beta" />
+    <MESSAGE value=" PuntOrigeDesti - v1.1.2 beta" />
+    <MESSAGE value="OriginPointDestination - v1.1.2 beta" />
+    <option name="LAST_COMMIT_MESSAGE" value="OriginPointDestination - v1.1.2 beta" />
   </component>
 </project>
