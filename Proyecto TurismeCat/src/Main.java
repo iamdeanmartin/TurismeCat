@@ -1,69 +1,206 @@
 public static void PuntOrigenDesti (String nom) { //Metodo en catalan
 
-    //Variable String
+    // Variables de localización
     String localizacionPuntoOrigen = "";
     String localizacionPuntoDestino = "";
 
-    //Variable Boleana
+    // Variables booleanas
     boolean confirmado = false;
     boolean confirmado2 = false;
 
+    // Variable numérica
+    int opcion = 0;
+
     Scanner scanner = new Scanner(System.in);
 
-    String[] localizacionesBarcelona = {
-            "La Sagrada Família","Parc Güell","Casa Batlló","La Pedrera",
-            "Museu Picasso","Palau de la Música Catalana","Parc de la Ciutadella","Montjuïc",
-            "Plaça de Catalunya","La Rambla","Castell de Montjuïc","Museu Nacional d'Art de Catalunya",
-            "Església de Santa Maria del Mar","El Barri Gòtic","Parc del Laberint d'Horta","Plaça Espanya","Museu d'Història de Barcelona",
-            "Avinguda Diagonal","Platja de la Barceloneta","El Born","Mercat de la Boqueria","Hospital de Sant Pau",
-            "Carrer del Bisbe","Plaça del Sol","Parc de Montjuïc","Poble Espanyol","Passeig de Gràcia",
-            "Tibidabo","Catedral de Barcelona","El Mercat de Sant Antoni","Museu Joan Miró",
-            "Palau Güell","Plaça Major","Casa Vicens","La Barceloneta","Parc de Cervantes",
-            "Museu d'Art Contemporani de Barcelona","Biblioteca de Catalunya","Casa de les Punxes",
-            "Plaça Reial","Plaça de Sant Jaume","Museu del Xocolata","La Boqueria",
-            "La Rambla del Raval","Arc de Triomf","Parc de Collserola","Estadi Camp Nou","Casa Amatller",
-            "Palau de les Arts Reina Sofía","Plaça de Toros Monumental","Museu del Futbol Club Barcelona"
+    //Variable String
+    String[] ocio = {
+            "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
+            "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
+            "Mercat de la Boqueria", "El Mercat de Sant Antoni", "Plaça de Toros Monumental"
+    };
+    String[] lugaresHistoricos = {
+            "La Sagrada Família", "Museu Picasso", "Palau de la Música Catalana", "Museu Nacional d'Art de Catalunya",
+            "Església de Santa Maria del Mar", "El Barri Gòtic", "Plaça de Catalunya", "Plaça Espanya",
+            "Catedral de Barcelona", "Museu Joan Miró", "Palau Güell", "Casa Vicens", "Plaça Reial",
+            "Plaça de Sant Jaume", "Arc de Triomf"
+    };
+    String[] zonasNaturales = {
+            "Parc Güell", "Parc de la Ciutadella", "Montjuïc", "Parc del Laberint d'Horta", "Parc de Collserola", "Tibidabo",
+            "Platja de la Barceloneta", "Parc de Cervantes"
     };
 
-    System.out.println(nom + ", introdueix on estás ara mateix...");
+    System.out.println("A continuació se't mostraran uns filtres a triar.\nEscull un i determina en quina localització et trobes ara mateix (1-3):\n1.Llocs històrics\n2.Zones naturals\n3.Oci\n4.Sortir");
+
+    opcion = scanner.nextInt();
 
     while (!confirmado) {
-        localizacionPuntoOrigen = scanner.nextLine();
-        boolean encontrado = false;
 
-        for (int i = 0; i < localizacionesBarcelona.length; i++) {
-            if (localizacionesBarcelona[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                encontrado = true;
-                break;
-            }
-        }
-        if (encontrado) {
-            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
-            confirmado = true;
-        } else {
-            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+        scanner.nextLine();
+
+        switch (opcion) {
+            case 1:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < lugaresHistoricos.length; i++) {
+                    System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < lugaresHistoricos.length; i++) {
+                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                } break;
+            case 2:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < zonasNaturales.length; i++) {
+                    System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+
+                    for (int i = 0; i < zonasNaturales.length; i++) {
+                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: "  + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                } break;
+            case 3:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < ocio.length; i++) {
+                    System.out.println((i + 1) + ". " + ocio[i]);
+                }
+
+                while (!confirmado) {
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < ocio.length; i++) {
+                        if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                } break;
+
+            default:
+                System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
         }
     }
 
-    System.out.println();
+    System.out.println("Ara determina on vols anar. Escull entre aquestes opcions:\n1.Llocs històrics\n2.Zones naturals\n3.Oci\n4.Sortir");
 
-    System.out.println("Ara introdueix on vols anar...");
+    opcion = scanner.nextInt();
 
     while (!confirmado2) {
-        localizacionPuntoDestino = scanner.nextLine();
-        boolean encontrado = false;
 
-        for (int i = 0; i < localizacionesBarcelona.length; i++) {
-            if (localizacionesBarcelona[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                encontrado = true;
-                break;
-            }
-        }
-        if (encontrado) {
-            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
-            confirmado2 = true;
-        } else {
-            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+        scanner.nextLine();
+
+        switch (opcion) {
+            case 1:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < lugaresHistoricos.length; i++) {
+                    System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoDestino = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < lugaresHistoricos.length; i++) {
+                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                } break;
+            case 2:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < zonasNaturales.length; i++) {
+                    System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoDestino = scanner.nextLine();
+
+                    confirmado = false;
+
+
+                    for (int i = 0; i < zonasNaturales.length; i++) {
+                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: "  + localizacionPuntoDestino);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                } break;
+            case 3:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < ocio.length; i++) {
+                    System.out.println((i + 1) + ". " + ocio[i]);
+                }
+
+                while (!confirmado) {
+                    localizacionPuntoDestino = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < ocio.length; i++) {
+                        if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                } break;
+
+            default:
+                System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
         }
     }
 }
