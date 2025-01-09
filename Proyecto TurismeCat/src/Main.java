@@ -1,15 +1,15 @@
-/*METODO. 3/
-    public static boolean HoraActual() { /*Metodo en español/
-        /*Es necesario que sea boolean ya que necesitamos devolver la variable en el código más adelante./
+/**METODO. 3*/
+    public static boolean HoraActual() { /**Metodo en español*/
+        /**Es necesario que sea boolean ya que necesitamos devolver la variable en el código más adelante.*/
 
         Scanner scanner = new Scanner(System.in);
 
-        /*Variable Numérica/
+        /**Variable Numérica*/
         int hora;
         double incrementoNocturnidad = 2.63; /*Se almacena el extra por nocturnidad/
 
-        /*Variable Boleana/
-        boolean horaCorrecta = false; /*Conifirmación hora correcta/
+        /**Variable Boleana*/
+        boolean horaCorrecta = false; /**Conifirmación hora correcta*/
         boolean extraNoche = false;
 
         System.out.println("Por favor, introduce la hora de la petición del servicio...");
