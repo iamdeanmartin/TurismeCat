@@ -1,85 +1,56 @@
-import java.util.Scanner;
+/**METODO. 1*/
+public static void MenuPrincipal(String nombre) { /**Metodo en Español*/
 
-public class Main {
-    public static void main(String[] args) {
-    }
-    //METODO. 1
-    public static void MenuPrincipal(String nombre) { //Metodo en Español
-        Scanner scanner = new Scanner(System.in);
-        //Variable Numerica
-        int opcion = 0;
+    Scanner scanner = new Scanner(System.in);
+    /**Variable Numérica*/
+    int opcion;
 
-        //Variable Boleana
-        boolean opcionValida = false;
+    /**Variable Boleana*/
+    boolean opcionValida = false;
 
-        while (!opcionValida) {
-            System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1. Viaje Planeado..." +
-                    "\n2. Necesito recomendación...\n3. Retroceder...\n4. Salir...");
+    while (!opcionValida) {
 
-            opcion = scanner.nextInt();
+        System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1.Viaje Planeado..." +
+                "\n2.Necesito recomendación...\n3.Salir...");
 
-            switch (opcion) {
-                case 1:
-                    PuntoOrigenDestino(nombre);
-                    System.out.println();
-                    HoraActual();
-                    System.out.println();
-                    RecomendacionVehiculo(nombre);
-                    System.out.println();
-                    EleccionRiders(nombre);
-                    System.out.println();
-                    MensajeDespedida(nombre);
-                    opcionValida = true; // Cuando el valor es correcto actua como salida
-                    break;
+        opcion = scanner.nextInt();
 
-                case 2:
-                    PuntoRecomendacionDestino(nombre);
-                    System.out.println();
-                    HoraActual();
-                    System.out.println();
-                    RecomendacionVehiculo(nombre);
-                    System.out.println();
-                    EleccionRiders(nombre);
-                    System.out.println();
-                    MensajeDespedida(nombre);
-                    opcionValida = true;
-                    break;
+        switch (opcion) {
 
-                case 3:
-                    //METODO DE RETROCEDER
+            case 1:
 
-                    opcionValida = true;
-                    break;
+                PuntoOrigenDestino();
+                System.out.println();
+                RecomendacionVehiculo();
+                System.out.println();
+                EleccionRiders();
+                System.out.println();
+                MensajeDespedida(nombre);
+                opcionValida = true; /**Cuando el valor es correcto actua como salida.*/
+                break;
 
-                case 4:
-                    MensajeDespedida(nombre);
-                    opcionValida = true;
-                    break;
+            case 2:
 
-                default:
-                    System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
-                    break;
-            }
+                PuntoRecomendacionDestino(nombre);
+                System.out.println();
+                RecomendacionVehiculo();
+                System.out.println();
+                EleccionRiders();
+                System.out.println();
+                MensajeDespedida(nombre);
+                opcionValida = true;
+                break;
+
+            case 3:
+
+                MensajeDespedida(nombre);
+                opcionValida = true;
+                break;
+
+            default:
+
+                System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
+                break;
         }
-    }
-
-    //He creado aquí los metodos para que no salgan errores aunq esten vacios.
-    public static void PuntoOrigenDestino(String nombre) {
-        //Metodo en Español
-    }
-    public static void HoraActual() {
-        //Metodo en Español
-    }
-    public static void RecomendacionVehiculo(String nombre) {
-        //Metodo en Español
-    }
-    public static void EleccionRiders(String nombre) {
-        //Metodo en Español
-    }
-    public static void MensajeDespedida(String nombre) {
-        //Metodo en Español
-    }
-    public static void PuntoRecomendacionDestino(String nombre) {
-        //Metodo en Español
     }
 }
