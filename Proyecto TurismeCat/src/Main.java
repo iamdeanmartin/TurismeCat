@@ -1,4 +1,4 @@
-//Metodo para que escoja el vehiculo
+//Metodo en español
 public static void RecomendacionVehiculo(String nombre) {
     Scanner scanner = new Scanner(System.in);
     // Inicio Variables
@@ -20,15 +20,15 @@ public static void RecomendacionVehiculo(String nombre) {
     // Fin Variables
 
     // Inicio Metodo
-    System.out.println("Por favor "+nombre+", escoja con qué vehículo quiere viajar (1-5):");
+    System.out.println("Por favor " + nombre + ", escoja con qué vehículo quiere viajar (1-5):");
     while (!confirmado) {
         //Hay que ver como hacer para en el precio del vehiculo meter la variable de incremento de nocturnidad para cuando lo hay.
         //Hay que saber como hacer para que en el preciovehiculo se conecte el precio base segun kilometros de gasto y gawsolina y despues meterle la variable de subida de precio por cada opcion.
-        System.out.println("1. Comfort " + (precioBase+extraComfort) + "$");
-        System.out.println("2. Eco " + (precioBase+extraEco) + "$");
-        System.out.println("3. XL (Con capacidad máxima para 8 personas) " + (precioBase+extraXL) + "$");
-        System.out.println("4. Premium " + (precioBase+extraPremium) + "$");
-        System.out.println("5. Inclusivo (Habilitado para gente con movilidad reducida) " + (precioBase+extraInclusivo) + "$");
+        System.out.println("1. Comfort " + (precioBase + extraComfort) + "$");
+        System.out.println("2. Eco " + (precioBase + extraEco) + "$");
+        System.out.println("3. XL (Con capacidad máxima para 8 personas) " + (precioBase + extraXL) + "$");
+        System.out.println("4. Premium " + (precioBase + extraPremium) + "$");
+        System.out.println("5. Inclusivo (Habilitado para gente con movilidad reducida) " + (precioBase + extraInclusivo) + "$");
 
         // Validación para asegurar que el usuario elige una opción válida
         while (opcion < 1 || opcion > 5) {
@@ -63,7 +63,7 @@ public static void RecomendacionVehiculo(String nombre) {
 
         // Aquí simplemente se accede al vehículo correspondiente por el índice
         indiceElegido = opcion - 1; // El índice del array comienza en 0, por eso restamos 1 a la opción
-        System.out.println("\nHa elegido viajar con la opción: " + vehiculos[indiceElegido]+"\nPrecio Base.......... "+precioBase+"\nPrecio opción.......... "+extraSeleccionado+"\n+ Precio Nocturnidad.......... "+plusNocturnidad);
+        System.out.println("\nHa elegido viajar con la opción: " + vehiculos[indiceElegido] + "\nPrecio Base.......... " + precioBase + "\nPrecio opción.......... " + extraSeleccionado + "\n+ Precio Nocturnidad.......... " + plusNocturnidad);
 
         // Confirmación de la elección
         System.out.println("¿Está seguro/a de su elección? (si/no): ");
