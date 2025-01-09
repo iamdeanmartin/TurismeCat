@@ -16,7 +16,7 @@ public static void HoraActual() {
         hora = scanner.nextInt();
         if (hora > 23 || hora < 0) { //El if hace de condicional para valor de hora incorrecto.
             System.out.println("¡¡La hora introducida es incorrecta!! Vuelva a intentarlo...");
-        } else if (hora >= 22 || hora < 6) { // Aquío se muestra el incremento de nocturnidad.
+        } else if (hora >= 22 || hora < 6) { // Aquí se muestra el incremento de nocturnidad.
             HoraCorrecta = true;
             System.out.println("A usted se le agregarán " + IncrementoNocturnidad + " $\ndebido al plus de nocturnidad.");
         } else { // Condición en caso de una hora no considerada como nocturnidad.
