@@ -1,12 +1,12 @@
-public static boolean HoraActualCatala() { /*Metodo en catalan/
+public static boolean HoraActualCatala() { /**Metodo en catalan*/
 
         Scanner scanner = new Scanner(System.in);
 
-        /*Variable Numérica/
+        /**Variable Numérica*/
         int hora;
         double incrementoNocturnitat = 2.63;
 
-        /*Variable Boleana/
+        /**Variable Boleana*/
         boolean horaCorrecta = false;
         boolean extraNoche = false;
 
@@ -27,5 +27,7 @@ public static boolean HoraActualCatala() { /*Metodo en catalan/
         } while (!horaCorrecta);
 
         return extraNoche;
+
+    }
 
     }
