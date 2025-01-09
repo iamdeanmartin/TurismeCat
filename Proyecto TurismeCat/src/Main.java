@@ -62,7 +62,8 @@ public static void PuntOrigenDesti (String nom) { //Metodo en catalan
                     if (!confirmado) {
                         System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
                     }
-                } break;
+                }
+                break;
             case 2:
 
                 System.out.println("Escull entre aquestes opcions:");
@@ -87,7 +88,8 @@ public static void PuntOrigenDesti (String nom) { //Metodo en catalan
                     if (!confirmado) {
                         System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
                     }
-                } break;
+                }
+                break;
             case 3:
 
                 System.out.println("Escull entre aquestes opcions:");
@@ -110,7 +112,8 @@ public static void PuntOrigenDesti (String nom) { //Metodo en catalan
                     if (!confirmado) {
                         System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
                     }
-                } break;
+                }
+                break;
 
             default:
                 System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
@@ -133,23 +136,32 @@ public static void PuntOrigenDesti (String nom) { //Metodo en catalan
                     System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
                 }
 
-                while(!confirmado) {
+                while(!confirmado2) {
 
                     localizacionPuntoDestino = scanner.nextLine();
 
-                    confirmado = false;
+                    if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                    }
 
-                    for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                            confirmado = true;
-                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
-                            break;
+                    else {
+                        confirmado2 = false;
+
+                        for (int i = 0; i < lugaresHistoricos.length; i++) {
+                            if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                confirmado2 = true;
+                                System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
+                                break;
+                            }
+                        }
+                        if (!confirmado2) {
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
                         }
                     }
-                    if (!confirmado) {
-                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
-                    }
-                } break;
+                }
+
+                break;
+
             case 2:
 
                 System.out.println("Escull entre aquestes opcions:");
@@ -157,24 +169,32 @@ public static void PuntOrigenDesti (String nom) { //Metodo en catalan
                     System.out.println((i + 1) + ". " + zonasNaturales[i]);
                 }
 
-                while(!confirmado) {
+                while(!confirmado2) {
 
                     localizacionPuntoDestino = scanner.nextLine();
 
-                    confirmado = false;
+                    if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                    }
+                    else {
+                        confirmado2 = false;
 
 
-                    for (int i = 0; i < zonasNaturales.length; i++) {
-                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                            confirmado = true;
-                            System.out.println("Lloc vàlid, has escollit: "  + localizacionPuntoDestino);
-                            break;
+                        for (int i = 0; i < zonasNaturales.length; i++) {
+                            if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                confirmado2 = true;
+                                System.out.println("Lloc vàlid, has escollit: "  + localizacionPuntoDestino);
+                                break;
+                            }
+                        }
+                        if (!confirmado2) {
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
                         }
                     }
-                    if (!confirmado) {
-                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
-                    }
-                } break;
+                }
+
+                break;
+
             case 3:
 
                 System.out.println("Escull entre aquestes opcions:");
@@ -182,22 +202,29 @@ public static void PuntOrigenDesti (String nom) { //Metodo en catalan
                     System.out.println((i + 1) + ". " + ocio[i]);
                 }
 
-                while (!confirmado) {
+                while (!confirmado2) {
                     localizacionPuntoDestino = scanner.nextLine();
 
-                    confirmado = false;
+                    if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                    }
+                    else {
+                        confirmado2 = false;
 
-                    for (int i = 0; i < ocio.length; i++) {
-                        if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                            confirmado = true;
-                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
-                            break;
+                        for (int i = 0; i < ocio.length; i++) {
+                            if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                confirmado2 = true;
+                                System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoDestino);
+                                break;
+                            }
+                        }
+                        if (!confirmado2) {
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
                         }
                     }
-                    if (!confirmado) {
-                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
-                    }
-                } break;
+                }
+
+                break;
 
             default:
                 System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
