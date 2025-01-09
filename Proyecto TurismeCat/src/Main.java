@@ -1,4 +1,4 @@
-public static void RecomendacionVehiculo() { //Metodo en Español
+public static void RecomendacionVehiculo() { // Metodo en Español
 
     Scanner scanner = new Scanner(System.in);
 
@@ -13,18 +13,27 @@ public static void RecomendacionVehiculo() { //Metodo en Español
     int extraInclusivo = 12;
     double plusNocturnidad = 2.63;
     double extraSeleccionado = 0;
+    double total = 0;
 
-    //Variabes String
+    // Variables String
     String[] vehiculos = {"Comfort", "Eco", "XL", "Premium", "Inclusivo"};
     String Confirmacion = "";
 
-    //Variable Boleana
+    // Variable Boleana
     boolean confirmado = false;
 
+    boolean extraNoche = HoraActual(); // En esta línea se hace la llamada a la introducción de la hora del servicio.
+
+    System.out.println();
 
     System.out.println("Escoge con qué vehículo quieres viajar (1-5):");
 
     while (!confirmado) {
+
+        // Reinicia el total cada vez que el usuario tenga que hacer una nueva elección
+        total = 0;
+        opcion = 0;
+        extraSeleccionado = 0;
 
         System.out.println("1. Comfort " + (precioBase + extraComfort) + "$");
         System.out.println("2. Eco " + (precioBase + extraEco) + "$");
@@ -39,10 +48,11 @@ public static void RecomendacionVehiculo() { //Metodo en Español
             }
         }
 
-        scanner.nextLine();
+        scanner.nextLine();  // Limpiar el buffer de entrada
 
-        indiceElegido = opcion - 1;
+        indiceElegido = opcion - 1;  // El índice elegido por el usuario
 
+        // Asignar el precio del vehículo seleccionado
         switch (indiceElegido) {
             case 0: // Comfort
                 extraSeleccionado = extraComfort;
@@ -61,14 +71,35 @@ public static void RecomendacionVehiculo() { //Metodo en Español
                 break;
         }
 
+        // Si es de noche, agregar el extra por nocturnidad
+        if (extraNoche) {
+            total += plusNocturnidad;
+        }
 
-        indiceElegido = opcion - 1;
+        // Agregar el precio base y el precio del extra seleccionado
+        total += precioBase;
+        total += extraSeleccionado;
 
-        System.out.println("\nHas elegido viajar con la opción: " + vehiculos[indiceElegido] + "\nPrecio Base.......... "
-                + precioBase + "\nPrecio opción.......... " + extraSeleccionado + "\n+ Precio Nocturnidad.......... " + plusNocturnidad);
+        //Redondeamos a dos decimales sin usar métodos ni clases no permitidas.
+        total = Math.round(total * 100.0) / 100.0;
 
+        // Mostrar el desglose del precio
+        if (extraNoche) {
+            System.out.println("\nHas elegido viajar con la opción: " + vehiculos[indiceElegido] +
+                    "\nPrecio Base.......... " + precioBase + "$" +
+                    "\nPrecio opción.......... " + extraSeleccionado + "$" +
+                    "\nPrecio Nocturnidad.......... " + plusNocturnidad + "$" +
+                    "\nTotal.......... " + total + "$");
+        } else {
+            System.out.println("\nHas elegido viajar con la opción: " + vehiculos[indiceElegido] +
+                    "\nPrecio Base.......... " + precioBase + "$" +
+                    "\nPrecio opción.......... " + extraSeleccionado + "$" +
+                    "\nTotal.......... " + total + "$");
+        }
 
+        // Preguntar si el usuario está seguro
         System.out.println("¿Estás seguro/a de tu elección? (si/no): ");
+        confirmado = false;  // Reiniciar la confirmación para la siguiente elección
 
         while (!confirmado) {
             Confirmacion = scanner.nextLine();
@@ -76,7 +107,7 @@ public static void RecomendacionVehiculo() { //Metodo en Español
                 confirmado = true;
             } else if (Confirmacion.equalsIgnoreCase("no")) {
                 System.out.println("Has cancelado la elección. Elige nuevamente...");
-                break;
+                break;  // Si cancela, vuelve a comenzar el ciclo y reinicia el total
             } else {
                 System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar...");
             }
