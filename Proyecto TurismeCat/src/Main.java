@@ -30,6 +30,7 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
             "Platja de la Barceloneta", "Parc de Cervantes"
     };
 
+
     System.out.println("The following filters will be shown. Choose one and determine where you are currently (1-3):\n1.Historical places\n2.Natural areas\n3.Leisure\n4.Exit");
 
     opcion = scanner.nextInt();
@@ -62,7 +63,8 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     if (!confirmado) {
                         System.out.println("Location not found by the system, please try again...");
                     }
-                } break;
+                }
+                break;
             case 2:
 
                 System.out.println("Choose from the following options:");
@@ -87,7 +89,8 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     if (!confirmado) {
                         System.out.println("Location not found by the system, please try again...");
                     }
-                } break;
+                }
+                break;
             case 3:
 
                 System.out.println("Choose from the following options:");
@@ -110,7 +113,8 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     if (!confirmado) {
                         System.out.println("Location not found by the system, please try again...");
                     }
-                } break;
+                }
+                break;
 
             default:
                 System.out.println("Invalid option. Please choose an option between 1 and 4.");
@@ -132,23 +136,31 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
                 }
 
-                while(!confirmado) {
+                while(!confirmado2) {
 
                     localizacionPuntoDestino = scanner.nextLine();
 
-                    confirmado = false;
+                    if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                    }
+                    else {
+                        confirmado2 = false;
 
-                    for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                            confirmado = true;
-                            System.out.println("Valid location, you have chosen: " + localizacionPuntoDestino);
-                            break;
+                        for (int i = 0; i < lugaresHistoricos.length; i++) {
+                            if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                confirmado2 = true;
+                                System.out.println("Valid location, you have chosen: " + localizacionPuntoDestino);
+                                break;
+                            }
+                        }
+                        if (!confirmado2) {
+                            System.out.println("Location not found by the system, please try again...");
                         }
                     }
-                    if (!confirmado) {
-                        System.out.println("Location not found by the system, please try again...");
-                    }
-                } break;
+                }
+
+                break;
+
             case 2:
 
                 System.out.println("Choose from the following options:");
@@ -156,24 +168,32 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + zonasNaturales[i]);
                 }
 
-                while(!confirmado) {
+                while(!confirmado2) {
 
                     localizacionPuntoOrigen = scanner.nextLine();
 
-                    confirmado = false;
+                    if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                    } else {
+
+                        confirmado2 = false;
 
 
-                    for (int i = 0; i < zonasNaturales.length; i++) {
-                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                            confirmado = true;
-                            System.out.println("Valid location, you have chosen: "  + localizacionPuntoOrigen);
-                            break;
+                        for (int i = 0; i < zonasNaturales.length; i++) {
+                            if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                confirmado2 = true;
+                                System.out.println("Valid location, you have chosen: " + localizacionPuntoOrigen);
+                                break;
+                            }
+                        }
+                        if (!confirmado2) {
+                            System.out.println("Location not found by the system, please try again...");
                         }
                     }
-                    if (!confirmado) {
-                        System.out.println("Location not found by the system, please try again...");
-                    }
-                } break;
+                }
+
+                break;
+
             case 3:
 
                 System.out.println("Choose from the following options:");
@@ -181,22 +201,28 @@ public static void OriginPointDestination(String name) {  //Metodo en ingles
                     System.out.println((i + 1) + ". " + ocio[i]);
                 }
 
-                while (!confirmado) {
+                while (!confirmado2) {
                     localizacionPuntoDestino = scanner.nextLine();
 
-                    confirmado = false;
+                    if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                    }
+                    else {
+                        confirmado2 = false;
 
-                    for (int i = 0; i < ocio.length; i++) {
-                        if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                            confirmado = true;
-                            System.out.println("Valid location, you have chosen: " + localizacionPuntoDestino);
-                            break;
+                        for (int i = 0; i < ocio.length; i++) {
+                            if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                confirmado2 = true;
+                                System.out.println("Valid location, you have chosen: " + localizacionPuntoDestino);
+                                break;
+                            }
+                        }
+                        if (!confirmado2) {
+                            System.out.println("Location not found by the system, please try again...");
                         }
                     }
-                    if (!confirmado) {
-                        System.out.println("Location not found by the system, please try again...");
-                    }
-                } break;
+                }
+                break;
 
             default:
                 System.out.println("Invalid option. Please choose an option between 1 and 4.");
