@@ -59,7 +59,7 @@ public static void RecomendationDestinationPoint(String name) { /**Metodo en ing
                             }
                         }
                         if (!confirmado) {
-                            System.out.println("Location not found by the system, please try again...");
+                            System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                         }
                     }
                     break;
@@ -82,7 +82,7 @@ public static void RecomendationDestinationPoint(String name) { /**Metodo en ing
                             }
                         }
                         if (!confirmado) {
-                            System.out.println("Location not found by the system, please try again...");
+                            System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                         }
                     }
                     break;
@@ -104,7 +104,7 @@ public static void RecomendationDestinationPoint(String name) { /**Metodo en ing
                             }
                         }
                         if (!confirmado) {
-                            System.out.println("Location not found by the system, please try again...");
+                            System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                         }
                     }
                     break;
