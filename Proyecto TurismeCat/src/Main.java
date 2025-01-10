@@ -1,68 +1,56 @@
-import java.util.Random;
-import java.util.Scanner;
-public class Main {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        /**Variables String*/
-        String nombre = "";
+/*METODO. 1/
+public static void MenuPrincipal(String nombre) { /*Metodo en Español/
 
-        /**Variables Numéricas*/
-        int opcion;
+    Scanner scanner = new Scanner(System.in);
+    /*Variable Numérica/
+    int opcion;
 
-        /**Variable Boleana*/
-        boolean opcionValida = false;
+    /*Variable Boleana/
+    boolean opcionValida = false;
 
-        /**Inicio Programa*/
-        System.out.println("Escoja el idioma que le corresponda / " +
-                "Choose the language that corresponds to you (1-4):\n1.Catalán/Catalan...\n2.Español/Spanish...\n3.Inglés/English...\n4.Salir...");
+    while (!opcionValida) {
 
-        while (!opcionValida) {
+        System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1.Viaje Planeado..." +
+                "\n2.Necesito recomendación...\n3.Salir...");
 
-            opcion = scanner.nextInt();
-            scanner.nextLine();
+        opcion = scanner.nextInt();
 
-            switch (opcion) {
-                case 1:
+        switch (opcion) {
 
-                    System.out.println("Benvingut a TurismeCat. Introdueix el teu nom...");
-                    nombre = scanner.nextLine();
+            case 1:
 
-                    /**Llamada metodos*/
-                    MenuPrincipalCatalan(nombre);
-                    /**Cerrada Metodos*/
+                PuntoOrigenDestino();
+                System.out.println();
+                RecomendacionVehiculo();
+                System.out.println();
+                EleccionRiders();
+                System.out.println();
+                MensajeDespedida(nombre);
+                opcionValida = true; /*Cuando el valor es correcto actua como salida./
+                break;
 
-                    opcionValida = true;
-                    break;
-                case 2:
+            case 2:
 
-                    System.out.println("Bienvenido a TurismeCat. Introduce tu nombre por favor...");
-                    nombre = scanner.nextLine();
+                PuntoRecomendacionDestino(nombre);
+                System.out.println();
+                RecomendacionVehiculo();
+                System.out.println();
+                EleccionRiders();
+                System.out.println();
+                MensajeDespedida(nombre);
+                opcionValida = true;
+                break;
 
-                    /**LLamada métodos*/
-                    MenuPrincipal(nombre);
-                    /**Cerrada Métodos*/
+            case 3:
 
-                    opcionValida = true;
-                    break;
-                case 3:
+                MensajeDespedida(nombre);
+                opcionValida = true;
+                break;
 
-                    System.out.println("Welcome to TurismeCat. Please enter your name...");
-                    nombre = scanner.nextLine();
+            default:
 
-                    /**LLamada Metodos*/
-                    InitialMenu(nombre);
-                    /**Cerrada Metodos*/
-
-                    opcionValida = true;
-                    break;
-                case 4:
-
-                    MensajeDespedida(nombre);
-                    opcionValida = true;
-                    break;
-                default:
-
-                    System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
-            }
+                System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
+                break;
         }
     }
+}
