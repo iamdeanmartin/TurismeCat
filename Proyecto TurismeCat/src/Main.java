@@ -1,18 +1,14 @@
 public void main() {
 }
-//Metodo para la elección del rider
-public static void EleccionRiders(String nombre) {
-    //Inicio Variables
+//METODO. 5
+public static void EleccionRiders(String nombre) { //Metodo en español
+
+    Random Aleatorio = new Random(); //Aleatorizamos el programa para que parezca mas realista
+
+    //Variable String
     String Confirmacion = "";
-    int[] ridersAleatorios = new int[3]; //Se almacenan los riders seleccionados por el random.
-
-    //Final Variables
-
-    //Inicio Metodo
-    Scanner scanner = new Scanner(System.in);
-    int opcion = 0;
-
-    String[] Nombres = {"Juan", "Ramón", "Mohammed", "Rai", "Lucía", "Paula", "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; // En este apartado definimos estáticamete los riders que habrán disponibles.
+    String[] Nombres = {"Juan","Ramón","Mohammed","Rai","Lucía","Paula","Pau","Biel",
+            "Alejandro","Alexandra","Gerard","Pol","Luís","Jordi","Francesc"}; // En este apartado definimos estáticamete los riders que habrán disponibles.
     String[] Descripciones = { //En este otro apartado definimos sus características para que el usuario pueda tener más poder de decisión en la elección de su rider.
             "Graduado en la Universidad de Barcelona, amante de la ciudad y con un gran sentido del humor.",
             "Le gusta estar rodeado de sus seres queridos y consigue que los viajes de larga duración se hagan más amenos.",
@@ -30,69 +26,79 @@ public static void EleccionRiders(String nombre) {
             "Músico y compositor, le encanta crear melodías y cantar en su tiempo libre.",
             "Fotógrafo profesional, se dedica a capturar momentos especiales y a compartir su arte."
     };
-    double[] Valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3, 4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //Este último apartado otorga una puntuación a cada rider.
 
-    Random rand = new Random(); //Debemos imoportar el random ya que queremos que cada vez que se inicie el programa se muestren diferentes riders para que el programa sea más realista.
+    //Variable Numérica
+    int[] ridersAleatorios = new int[3]; //Se almacenan los riders seleccionados por el random.
+    int opcion = 0;
+    double[] Valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3,
+            4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //Este último apartado otorga una puntuación a cada rider.
 
-    for (int i = 0; i < 3; i++) {
+    //Variable Boleana
+    boolean confirmado = false;
+
+    Scanner scanner = new Scanner(System.in);
+
+    for (int i = 0; i < 3; i++) { //Nos aseguramos que ningun rider se repita
         int indice;
-        boolean unico = false; //El bucle se asegura que el rider no se repita.
+        boolean unico = false;
         while (!unico) {
-            indice = rand.nextInt(Nombres.length);
-            unico = true;
+            indice = Aleatorio.nextInt(Nombres.length);
+            boolean repetido = false;
             for (int j = 0; j < i; j++) {
                 if (ridersAleatorios[j] == indice) {
-                    unico = false;
+                    repetido = true;
                     break;
                 }
             }
-            if (unico) {
+            if (!repetido) {
                 ridersAleatorios[i] = indice;
+                unico = true;
             }
         }
     }
 
-    System.out.println("A continuación  se le mostrarán diversas opciones. Indique con qué Rider desea completar su viaje...");
-    System.out.print("Seleccione el número del rider que desea elegir (1-3): ");
-    while (true) { //Este bucle es para la elección del rider.
 
+    System.out.println("A continuación se te mostrarán diversas opciones. Indica con qué Rider deseas completar tu viaje...");
 
-        for (int j = 0; j < 3; j++) { //Con este bucle for se muestran los riders almacenados en el array con sus respectivas descripciones y valoraciones.
+    System.out.print("Selecciona el número del rider que quieres elegir (1-3): ");
+
+    while (true) { //Se elije un rider
+
+        for (int j = 0; j < 3; j++) {
             int indice = ridersAleatorios[j];
-            System.out.println((j + 1) + ". " + Nombres[indice] + " \n- " + Descripciones[indice] + " \n- Valoración: " + Valoraciones[indice]);
+            System.out.println("\n"+(j + 1) + ". " + Nombres[indice] + " \n- " + Descripciones[indice] + " \n- Valoración: " + Valoraciones[indice]);
         }
 
-        while (opcion < 1 || opcion > 3) { //Nos aseguramos que el usuario introduce un valor válido.
+        while (opcion < 1 || opcion > 3) { //Control de errores para la elección del rider
             opcion = scanner.nextInt();
             if (opcion < 1 || opcion > 3) {
-                System.out.println("Opción no válida. Intente de nuevo.");
+                System.out.println("Opción no válida. Intenta de nuevo...");
             }
         }
 
         scanner.nextLine(); //Limpiamos el buffer para que el programa funcione.
 
         int indiceElegido = ridersAleatorios[opcion - 1];
-        System.out.println("\nHa elegido a: " + Nombres[indiceElegido]);
 
-        boolean confirmado = false;
+        System.out.println("\nHas elegido a: " + Nombres[indiceElegido]);
+
         while (!confirmado) {
-            System.out.println("¿Está seguro/A de su elección? (si/no): ");
+            System.out.println("¿Estás seguro/A de su elección? (si/no): ");
             Confirmacion = scanner.nextLine();
-
-            if (Confirmacion.equalsIgnoreCase("si")) { //Si escribe mayusculas o minusculas da igual el programa lo detecta igual.
-                confirmado = true;  // Salimos del bucle de confirmación
-            } else if (Confirmacion.equalsIgnoreCase("no")) {
-                System.out.println("Ha cancelado la elección. Elija nuevamente.");
+            if (Confirmacion.equalsIgnoreCase("si")) {
+                confirmado = true;
+            }
+            else if (Confirmacion.equalsIgnoreCase("no")) {
+                System.out.println("Has cancelado la elección. Elige nuevamente...");
                 opcion = 0;  // Reiniciamos la opción para permitir una nueva elección
-                break;  // Volver a mostrar las opciones
-            } else { //En el caso de que no se ingrese si o no se vuelve a repetir la confirmación.
-                System.out.println("Por favor, ingrese 'si' para confirmar o 'no' para cancelar.");
+                break;
+            }
+            else {
+                System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar.");
             }
         }
-
         if (confirmado) {
             break;
         }
     }
-    //Final Metodo
 }
