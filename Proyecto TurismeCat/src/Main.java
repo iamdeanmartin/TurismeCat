@@ -1,19 +1,13 @@
 public void main() {
 }
+public static void RiderChoice(String name) { //Metodo en ingles
 
-//Metodo en ingles
-public static void RiderChoice(String name) {
-    //Inicio Variables
+    Random Aleatorio = new Random();//Aleatorizamos el programa para que parezca mas realista
+
+    //Variable String
     String Confirmacion = "";
-    int[] ridersAleatorios = new int[3]; //The randomly selected riders are stored here.
-
-    //Final Variables
-
-    //Inicio Metodo
-    Scanner scanner = new Scanner(System.in);
-    int opcion = 0;
-
-    String[] Nombres = {"Juan", "Ramón", "Mohammed", "Rai", "Lucía", "Paula", "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; // In this part we define the available riders statically.
+    String[] Nombres = {"Juan", "Ramón", "Mohammed", "Rai", "Lucía", "Paula",
+            "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; // In this part we define the available riders statically.
     String[] Descripciones = { //In this part we define their characteristics so the user has more decision power in choosing their rider.
             "Graduated from the University of Barcelona, a city lover with a great sense of humor.",
             "Loves being surrounded by loved ones and makes long trips more enjoyable.",
@@ -31,39 +25,48 @@ public static void RiderChoice(String name) {
             "Musician and composer, enjoys creating melodies and singing in his free time.",
             "Professional photographer, dedicated to capturing special moments and sharing his art."
     };
-    double[] Valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3, 4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //The last part assigns a rating to each rider.
 
-    Random rand = new Random(); //We need to import random because we want different riders to appear each time the program runs to make it more realistic.
+    //Variable Numérica
+    int[] ridersAleatorios = new int[3];
+    int opcion = 0;
+    double[] Valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3,
+            4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //The last part assigns a rating to each rider.
 
-    for (int i = 0; i < 3; i++) {
+    //Variable Boleana
+    boolean confirmado = false;
+
+    Scanner scanner = new Scanner(System.in);
+
+    for (int i = 0; i < 3; i++) { //Nos aseguramos que ningun rider se repita
         int indice;
-        boolean unico = false; //The loop ensures that a rider is not repeated.
+        boolean unico = false;
         while (!unico) {
-            indice = rand.nextInt(Nombres.length);
-            unico = true;
+            indice = Aleatorio.nextInt(Nombres.length);
+            boolean repetido = false;
             for (int j = 0; j < i; j++) {
                 if (ridersAleatorios[j] == indice) {
-                    unico = false;
+                    repetido = true;
                     break;
                 }
             }
-            if (unico) {
+            if (!repetido) {
                 ridersAleatorios[i] = indice;
+                unico = true;
             }
         }
     }
 
     System.out.println("The following options will be shown. Please select which rider you would like to complete your trip...");
+
     System.out.print("Select the number of the rider you wish to choose (1-3): ");
-    while (true) { //This loop is for the rider selection.
 
-
-        for (int j = 0; j < 3; j++) { //With this for loop, we show the riders stored in the array with their respective descriptions and ratings.
+    while (true) {
+        for (int j = 0; j < 3; j++) {
             int indice = ridersAleatorios[j];
             System.out.println("\n"+(j + 1) + ". " + Nombres[indice] + " \n- " + Descripciones[indice] + " \n- Rating: " + Valoraciones[indice]);
         }
 
-        while (opcion < 1 || opcion > 3) { //We make sure the user enters a valid value.
+        while (opcion < 1 || opcion > 3) { //Control de errores para la elección del rider
             opcion = scanner.nextInt();
             if (opcion < 1 || opcion > 3) {
                 System.out.println("Invalid option. Please try again.");
@@ -71,30 +74,28 @@ public static void RiderChoice(String name) {
             }
         }
 
-        scanner.nextLine(); //Clear the buffer to make the program work.
+        scanner.nextLine(); //Limpiamos el buffer para que el programa funcione.
 
         int indiceElegido = ridersAleatorios[opcion - 1];
+
         System.out.println("\nYou have chosen: " + Nombres[indiceElegido]);
 
-        boolean confirmado = false;
         while (!confirmado) {
             System.out.println("Are you sure about your choice? (yes/no): ");
             Confirmacion = scanner.nextLine();
 
-            if (Confirmacion.equalsIgnoreCase("yes")) { //It doesn't matter if it's uppercase or lowercase, the program detects it the same.
-                confirmado = true;  // Exit the confirmation loop
+            if (Confirmacion.equalsIgnoreCase("yes")) {
+                confirmado = true;
             } else if (Confirmacion.equalsIgnoreCase("no")) {
                 System.out.println("You have canceled the choice. Please choose again.");
-                opcion = 0;  // Reset the option to allow a new choice
-                break;  // Show options again
-            } else { //If the user doesn't input "yes" or "no", the confirmation repeats.
+                opcion = 0;   // Reiniciamos la opción para permitir una nueva elección
+                break;
+            } else {
                 System.out.println("Please enter 'yes' to confirm or 'no' to cancel.");
             }
         }
-
         if (confirmado) {
             break;
         }
     }
-    //Final Metodo
 }
