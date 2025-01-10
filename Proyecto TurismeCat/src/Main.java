@@ -1,6 +1,5 @@
 public void main() {
 }
-
 public static void EleccioRider(String nom) { //Metodo en catalan
 
 
