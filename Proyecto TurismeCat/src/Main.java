@@ -21,7 +21,7 @@ public static void RecomendationDestinationPoint(String name) { /**Metodo en ing
                 "Plaça de Sant Jaume", "Arc de Triomf"
         };
         String[] zonasNaturales = {
-                "Parc Güell", "Parc de la Ciutadella", "Montjuïc", "Parc del Laberint d'Horta", "Parc de Collserola", "Tibidabo",
+                "Parc Güell", "Parc de la Ciutadella", "Montjuïc", "Parc del Laberint d'Horta", "Parc de Collserola", "Tibidabo ",
                 "Platja de la Barceloneta", "Parc de Cervantes"
         };
         String localizacionPuntoOrigen = "";
