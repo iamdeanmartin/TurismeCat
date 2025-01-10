@@ -58,7 +58,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                         }
                     }
                     if (!confirmado) {
-                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                     }
                 }
                 break;
@@ -82,7 +82,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                         }
                     }
                     if (!confirmado) {
-                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                     }
                 }
                 break;
@@ -105,7 +105,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                         }
                     }
                     if (!confirmado) {
-                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                     }
                 }
                 break;
@@ -147,7 +147,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                             }
                         }
                         if (!confirmado2) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                         }
                     }
                 }
@@ -177,7 +177,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                             }
                         }
                         if (!confirmado2) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                         }
                     }
                 }
@@ -206,7 +206,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                             }
                         }
                         if (!confirmado2) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                         }
                     }
                 }
