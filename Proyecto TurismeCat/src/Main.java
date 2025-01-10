@@ -147,7 +147,7 @@ public static void PuntoOrigenDestino() { /**Metodo en español*/
                                 }
                             }
                             if (!confirmado2) {
-                                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+                                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introduzca el nombre de la localización...");
                             }
                         }
                     }
@@ -175,7 +175,7 @@ public static void PuntoOrigenDestino() { /**Metodo en español*/
                                 }
                             }
                             if (!confirmado2) {
-                                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+                                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introduzca el nombre de la localización...");
                             }
                         }
                     }
@@ -205,7 +205,7 @@ public static void PuntoOrigenDestino() { /**Metodo en español*/
                                 }
                             }
                             if (!confirmado2) {
-                                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+                                System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introduzca el nombre de la localización...");
                             }
                         }
                     }
