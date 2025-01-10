@@ -59,7 +59,7 @@ public static void PuntRecomendacioDesti(String nom) {  /**Metodo en catalan*/
                             }
                         }
                         if (!confirmado) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                         }
                     }
                     break;
@@ -82,7 +82,7 @@ public static void PuntRecomendacioDesti(String nom) {  /**Metodo en catalan*/
                             }
                         }
                         if (!confirmado) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                         }
                     }
                     break;
@@ -104,7 +104,7 @@ public static void PuntRecomendacioDesti(String nom) {  /**Metodo en catalan*/
                             }
                         }
                         if (!confirmado) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou e introdueix el nom de la localització...");
                         }
                     }
                     break;
