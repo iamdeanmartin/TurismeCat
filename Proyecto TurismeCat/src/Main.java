@@ -42,29 +42,99 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
             "Platja de la Barceloneta","Parc de Cervantes"
     };
     String localizacionPuntoOrigen = "";
-    String localizacionPuntoDestino = "";
 
     //Variable Boleana
     boolean confirmado = false;
     boolean encontrado = false;
     boolean opcionValida = false;
 
-    System.out.println(nombre + ", introduce donde te encuentras ahora mismo...");
+    System.out.println("A continuación se te mostrarán unos filtros a elegir.\nEscoge uno y determina en qué localización te encuentras ahora mismo (1-3):\n1.Lugares históricos\n2.Zonas naturales\n3.Ocio");
 
-    while (!confirmado) { //El programa se asegura que la localización se encuentra en la matriz.
-        localizacionPuntoOrigen = scanner.nextLine();
+    opcion = scanner.nextInt();
 
-        for (int i = 0; i < localizacionesBarcelona.length; i++) {
-            if (localizacionesBarcelona[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                encontrado = true;
+    while (!confirmado) { //Bucle para punto origen
+
+        scanner.nextLine();
+
+        switch (opcion) {
+            case 1:
+
+                System.out.println("Escoge entre estas opciones:");
+                for (int i = 0; i < lugaresHistoricos.length; i++) {
+                    System.out.println((i + 1) + ". " + lugaresHistoricos[i]); //Se muestran todas las opciones del array (así en las 3 opciones).
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < lugaresHistoricos.length; i++) {
+                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true; //Hace que salga de bucle de confirmación de localización.
+                            System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+                    }
+                }
                 break;
-            }
-        }
-        if (encontrado) {
-            System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
-            confirmado = true;
-        } else {
-            System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+            case 2:
+
+                System.out.println("Escoge entre estas opciones:");
+                for (int i = 0; i < zonasNaturales.length; i++) {
+                    System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+
+                    for (int i = 0; i < zonasNaturales.length; i++) {
+                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lugar válido, has elegido: "  + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+                    }
+                }
+                break;
+            case 3:
+
+                System.out.println("Escoge entre estas opciones:");
+                for (int i = 0; i < ocio.length; i++) {
+                    System.out.println((i + 1) + ". " + ocio[i]);
+                }
+
+                while (!confirmado) {
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < ocio.length; i++) {
+                        if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo...");
+                    }
+                }
+                break;
+
+            default:
+                System.out.println("Opción no válida. Por favor, escoge una opción entre 1 y 4.");
         }
     }
 
@@ -84,6 +154,10 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
             case 1:
                 String lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
 
+                while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                    lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
+                }
+
                 boolean seguirHistorico = true;
 
                 while (seguirHistorico) {
@@ -96,6 +170,9 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
                     }
                     else if (respuesta.equalsIgnoreCase("no")) {
                         lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
+                        while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) { //Nos asguramos una segunda vez ya que sino se recomienda igual
+                            lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
+                        }
                     }
                     else {
                         System.out.println("Por favor, responde con 'sí' o 'no'.");
@@ -105,6 +182,10 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
 
             case 2:
                 String zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+
+                while (zonaNatural.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                    zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+                }
 
                 boolean seguirNatural = true;
 
@@ -118,6 +199,9 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
                     }
                     else if (respuesta.equalsIgnoreCase("no")) {
                         zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+                        while (zonaNatural.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+                        }
                     }
                     else {
                         System.out.println("Por favor, responde con 'sí' o 'no'.");
@@ -127,6 +211,10 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
 
             case 3:
                 String lugarOcio = ocio[new Random().nextInt(ocio.length)];
+
+                while (lugarOcio.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                    lugarOcio = ocio[new Random().nextInt(ocio.length)];
+                }
 
                 boolean seguirOcio = true;
 
@@ -140,6 +228,9 @@ public static void PuntoRecomendacionDestino (String nombre) { //Metodo en espa�
                     }
                     else if (respuesta.equalsIgnoreCase("no")) {
                         lugarOcio = ocio[new Random().nextInt(ocio.length)];
+                        while (lugarOcio.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            lugarOcio = ocio[new Random().nextInt(ocio.length)];
+                        }
                     }
                     else {
                         System.out.println("Por favor, responde con 'sí' o 'no'.");
