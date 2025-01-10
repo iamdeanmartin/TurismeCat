@@ -39,28 +39,100 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
             "Platja de la Barceloneta","Parc de Cervantes"
     };
     String localizacionPuntoOrigen = "";
-    String localizacionPuntoDestino = "";
+
 
     //Variable Boleana
     boolean confirmado = false;
     boolean opcionValida = false;
     boolean encontrado = false;
 
-    System.out.println(nom + " introdueix on et trobes ara mateix...");
+    System.out.println("A continuació se't mostraran uns filtres a triar.\nEscull un i determina en quina localització et trobes ara mateix (1-3):\n1.Llocs històrics\n2.Zones naturals\n3.Oci\n4.Sortir");
+
+    opcion = scanner.nextInt();
 
     while (!confirmado) {
-        localizacionPuntoOrigen = scanner.nextLine();
-        for (int i = 0; i < localizacionesBarcelona.length; i++) {
-            if (localizacionesBarcelona[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                encontrado = true;
+
+        scanner.nextLine();
+
+        switch (opcion) {
+            case 1:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < lugaresHistoricos.length; i++) {
+                    System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < lugaresHistoricos.length; i++) {
+                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                }
                 break;
-            }
-        }
-        if (encontrado) {
-            System.out.println("Lloc vàlid, has triat: " + localizacionPuntoOrigen);
-            confirmado = true;
-        } else {
-            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+            case 2:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < zonasNaturales.length; i++) {
+                    System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                }
+
+                while(!confirmado) {
+
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+
+                    for (int i = 0; i < zonasNaturales.length; i++) {
+                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: "  + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                }
+                break;
+            case 3:
+
+                System.out.println("Escull entre aquestes opcions:");
+                for (int i = 0; i < ocio.length; i++) {
+                    System.out.println((i + 1) + ". " + ocio[i]);
+                }
+
+                while (!confirmado) {
+                    localizacionPuntoOrigen = scanner.nextLine();
+
+                    confirmado = false;
+
+                    for (int i = 0; i < ocio.length; i++) {
+                        if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            confirmado = true;
+                            System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                            break;
+                        }
+                    }
+                    if (!confirmado) {
+                        System.out.println("Lloc no trobat pel sistema, intenta-ho de nou...");
+                    }
+                }
+                break;
+
+            default:
+                System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
         }
     }
 
@@ -81,6 +153,11 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
 
                 String lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
 
+                // Asegurarse de que el lugar recomendado no sea el mismo que el de origen
+                while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                    lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
+                }
+
                 boolean seguirHistorico = true;
 
                 while (seguirHistorico) {
@@ -93,6 +170,9 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
                     }
                     else if (respuesta.equalsIgnoreCase("no")) {
                         lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
+                        while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) { //Nos asguramos una segunda vez ya que sino se recomienda igual
+                            lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
+                        }
                     }
                     else {
                         System.out.println("Si us plau, respon amb 'sí' o 'no'.");
@@ -103,6 +183,10 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
             case 2:
 
                 String zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+
+                while (zonaNatural.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                    zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+                }
 
                 boolean seguirNatural = true;
 
@@ -116,6 +200,9 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
                     }
                     else if (respuesta.equalsIgnoreCase("no")) {
                         zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+                        while (zonaNatural.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            zonaNatural = zonasNaturales[new Random().nextInt(zonasNaturales.length)];
+                        }
                     }
                     else {
                         System.out.println("Si us plau, respon amb 'sí' o 'no'.");
@@ -126,6 +213,10 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
             case 3:
 
                 String lugarOcio = ocio[new Random().nextInt(ocio.length)];
+
+                while (lugarOcio.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                    lugarOcio = ocio[new Random().nextInt(ocio.length)];
+                }
 
                 boolean seguirOcio = true;
 
@@ -139,6 +230,9 @@ public static void PuntRecomendacioDesti(String nom) {  //Metodo en catalan
                     }
                     else if (respuesta.equalsIgnoreCase("no")) {
                         lugarOcio = ocio[new Random().nextInt(ocio.length)];
+                        while (lugarOcio.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                            lugarOcio = ocio[new Random().nextInt(ocio.length)];
+                        }
                     }
                     else {
                         System.out.println("Si us plau, respon amb 'sí' o 'no'.");
