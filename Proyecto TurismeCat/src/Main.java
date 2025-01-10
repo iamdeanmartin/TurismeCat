@@ -136,7 +136,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                     localizacionPuntoDestino = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                        System.out.println("No podeu triar el mateix lloc com a destinació que el d'origen. Torna a intentar-ho.");
                     } else {
 
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
@@ -166,7 +166,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                     localizacionPuntoDestino = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                        System.out.println("No podeu triar el mateix lloc com a destinació que el d'origen. Torna a intentar-ho.");
                     } else {
 
                         for (int i = 0; i < zonasNaturales.length; i++) {
@@ -195,7 +195,7 @@ public static void PuntOrigenDesti() { /**Metodo en catalan*/
                     localizacionPuntoDestino = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                        System.out.println("No podeu triar el mateix lloc com a destinació que el d'origen. Torna a intentar-ho.");
                     } else {
 
                         for (int i = 0; i < ocio.length; i++) {
