@@ -59,7 +59,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                         }
                     }
                     if (!confirmado) {
-                        System.out.println("Location not found by the system, please try again...");
+                        System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                     }
                 }
                 break;
@@ -82,7 +82,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                         }
                     }
                     if (!confirmado) {
-                        System.out.println("Location not found by the system, please try again...");
+                        System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                     }
                 }
                 break;
@@ -104,7 +104,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                         }
                     }
                     if (!confirmado) {
-                        System.out.println("Location not found by the system, please try again...");
+                        System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                     }
                 }
                 break;
@@ -134,7 +134,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                     localizacionPuntoDestino = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                        System.out.println("You cannot choose the same place as the destination as the origin. Please try again.");
                     } else {
 
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
@@ -145,7 +145,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                             }
                         }
                         if (!confirmado2) {
-                            System.out.println("Location not found by the system, please try again...");
+                            System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                         }
                     }
                 }
@@ -164,7 +164,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                     localizacionPuntoOrigen = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                        System.out.println("You cannot choose the same place as the destination as the origin. Please try again.");
                     } else {
 
                         for (int i = 0; i < zonasNaturales.length; i++) {
@@ -175,7 +175,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                             }
                         }
                         if (!confirmado2) {
-                            System.out.println("Location not found by the system, please try again...");
+                            System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                         }
                     }
                 }
@@ -193,7 +193,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                     localizacionPuntoDestino = scanner.nextLine();
 
                     if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                        System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                        System.out.println("You cannot choose the same place as the destination as the origin. Please try again.");
                     } else {
 
                         for (int i = 0; i < ocio.length; i++) {
@@ -204,7 +204,7 @@ public static void OriginPointDestination() {  /**Metodo en ingles*/
                             }
                         }
                         if (!confirmado2) {
-                            System.out.println("Location not found by the system, please try again...");
+                            System.out.println("Location not found by the system, please try again by introducing the name of the location...");
                         }
                     }
                 }
