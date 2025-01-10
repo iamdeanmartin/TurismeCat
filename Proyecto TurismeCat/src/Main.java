@@ -1,5 +1,6 @@
 public void main() {
 }
+
 public static void RiderChoice(String name) { //Metodo en ingles
 
     Random Aleatorio = new Random();//Aleatorizamos el programa para que parezca mas realista
