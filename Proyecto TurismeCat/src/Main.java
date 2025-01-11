@@ -1571,3 +1571,101 @@ public class Main {
             }
         }
     }
+
+    /**METODO. 3*/
+    public static boolean HoraActual() { /**Metodo en español*/
+        /**Es necesario que sea boolean ya que necesitamos devolver la variable en el código más adelante.*/
+
+        Scanner scanner = new Scanner(System.in);
+
+        /**Variable Numérica*/
+        int hora;
+        double incrementoNocturnidad = 2.63; /**Se almacena el extra por nocturnidad*/
+
+        /**Variable Boleana*/
+        boolean horaCorrecta = false; /**Conifirmación hora correcta*/
+        boolean extraNoche = false;
+
+        System.out.println("Por favor, introduce la hora de la petición del servicio...");
+
+        do {
+            hora = scanner.nextInt();
+            if (hora > 23 || hora < 0) {
+                System.out.println("¡¡La hora introducida es incorrecta!! Vuelve a intentarlo...");
+            } else if (hora >= 22 || hora < 6) {
+                horaCorrecta = true;
+                extraNoche = true;
+                System.out.println("Se agregarán " + incrementoNocturnidad + "$ debido al plus de nocturnidad...");
+            } else {
+                System.out.println("No se te aplicará la tarifa nocturna...");
+                horaCorrecta = true;
+            }
+        } while (!horaCorrecta);
+
+        return extraNoche;
+    }
+
+    public static boolean HoraActualCatala() { /**Metodo en catalan*/
+
+        Scanner scanner = new Scanner(System.in);
+
+        /**Variable Numérica*/
+        int hora;
+        double incrementoNocturnitat = 2.63;
+
+        /**Variable Boleana*/
+        boolean horaCorrecta = false;
+        boolean extraNoche = false;
+
+        System.out.println("Si us plau, introdueix l'hora de la sol·licitud del servei...");
+
+        do {
+            hora = scanner.nextInt();
+            if (hora > 23 || hora < 0) {
+                System.out.println("¡¡L'hora introduïda és incorrecta!! Torna-ho a intentar...");
+            } else if (hora >= 22 || hora < 6) {
+                horaCorrecta = true;
+                extraNoche = true;
+                System.out.println("S'hi afegiràn " + incrementoNocturnitat + "$ degut al plus de nocturnitat...");
+            } else {
+                System.out.println("No s'aplicarà la tarifa nocturna...");
+                horaCorrecta = true;
+            }
+        } while (!horaCorrecta);
+
+        return extraNoche;
+
+    }
+
+
+    public static boolean ActualTime() { /**Metodo en ingles*/
+        Scanner scanner = new Scanner(System.in);
+
+        /**Variable Numérica*/
+        int hour;
+        double nightTimeIncrease = 2.63;
+
+        /**Variable Boleana*/
+        boolean correctHour = false;
+        boolean extraNoche = false;
+
+        System.out.println("Please enter the time of the service request...");
+
+        do {
+            hour = scanner.nextInt();
+            if (hour > 23 || hour < 0) { /**La condición verifica si el valor de la hora es incorrecto.*/
+                System.out.println("!!The entered hour is incorrect!! Please try again...");
+            } else if (hour >= 22 || hour < 6) { /**bEsto muestra el incremento por nocturnidad.*/
+                correctHour = true;
+                extraNoche = true;
+                System.out.println("An additional " + nightTimeIncrease + "$ will be added due to the night time surcharge...");
+            } else { /** Condición para una hora que no se considera como hora nocturna.*/
+                System.out.println("No night time surcharge will apply...");
+                correctHour = true;
+            }
+        } while (!correctHour);
+
+        return extraNoche;
+
+    }
+
