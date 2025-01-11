@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="Código actualizado y depurado.&#10;MenuPrincipal - v1.0.4 beta" />
+    <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="" />
+
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,11 +14,12 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="1.-MenuPrincipal" />
+
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+
   <component name="GitHubPullRequestSearchHistory"><![CDATA[{
   "lastFilter": {
     "state": "OPEN",
@@ -30,6 +32,20 @@
     "accountId": "2783df51-7904-44ee-929b-a936e1e2204b"
   }
 }]]></component>
+=======
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;iamdeanmartin&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/LaSalleGracia-Programacio/24-25-pr-ctica-i-dean-martin-y-pol-gonzalez.git&quot;,
+    &quot;accountId&quot;: &quot;2783df51-7904-44ee-929b-a936e1e2204b&quot;
+  }
+}</component>
+
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
 }</component>
@@ -38,6 +54,7 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -50,6 +67,24 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+
+}</component>
+
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="24-25-pr-ctica-i-dean-martin-y-pol-gonzalez" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="24-25-pr-ctica-i-dean-martin-y-pol-gonzalez" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -73,7 +108,106 @@
       <workItem from="1734946291674" duration="2802000" />
       <workItem from="1734951675406" duration="140000" />
       <workItem from="1734951833041" duration="200000" />
+      <workItem from="1736456227854" duration="1024000" />
+      <workItem from="1736496617378" duration="608000" />
     </task>
+    <task id="LOCAL-00001" summary="Explicación: Se informa al usuario para que escoga que tipo de coche quiere utilizar, con un while se verifica que la opción que ha puesto el usuario está entre las posibles y con la variable opción (se le resta 1 par que pueda haber case 0) se selecciona en un switch de 4 case + la case 0 y dependiendo de la opción se atribuye la variable extraSeleccionado el precio de el tipo de coche guardado en un array llamado vehículos,se informa al usuario de el tipo de coche escogido + si tiene el incremento de precio de nocturnidad preguntado anteriormente y finaliza este método asegurando la decisión del usuario con un while y un if-else if -else que permite repetir el proceso si no ha sido bien introducido el dato. &#10;RecomendacionVehiculo - v.1.0.0">
+      <option name="closed" value="true" />
+      <created>1736456364061</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456364061</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Se agrega un comentario y se modifican algunos sout para agregar espacio entre texto y variables que se muestran al usuario. &#10;RecomendacionVehiculo - v.1.0.1">
+      <option name="closed" value="true" />
+      <created>1736456465406</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456465406</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Se ordenan las variables,&#10;RecomendacionVehiculo - v.1.0.2">
+      <option name="closed" value="true" />
+      <created>1736456501205</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456501205</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Se ha establecido que la variable extraNoche se iguale al método HoraActual para evitar reinicios de la misma, se agregan comentarios, se añade que total,opcion y extraSeleccionado se reinicien con el while, se modifica la forma en el que se suman la nocturnidad al precio base, se redondea la cantidad total y se le muestra al cliente el precio base + los extras que lleva hasta el momento y se ajusta el cuestionamiento al usuario &#10;RecomendacionVehiculo - v.1.1.0">
+      <option name="closed" value="true" />
+      <created>1736456586960</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456586960</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Aparte del código ser actualizado y depurado el precio base finalmente no va a ser dependiente de la distancia entre los 2 puntos sino tendrá valores almacenados en un array que a partir de un random cada vez que se inicialice el programa este precio base cambiara entonces se han detectado problemas en la muestra del precio de la opción lo que ha generado que también se redondeen los precios mostrados por pantalla de las opciones&#10;RecomendacionVehiculo - v.1.1.1">
+      <option name="closed" value="true" />
+      <created>1736456686998</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456686998</updated>
+    </task>
+    <task id="LOCAL-00006" summary="RecomenacioVehicle - v1.0.0 beta">
+      <option name="closed" value="true" />
+      <created>1736456765535</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456765535</updated>
+    </task>
+    <task id="LOCAL-00007" summary="RecomenacioVehicle - v1.1.0 beta">
+      <option name="closed" value="true" />
+      <created>1736456826316</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456826316</updated>
+    </task>
+    <task id="LOCAL-00008" summary="RecomenacioVehicle - v1.1.1 beta">
+      <option name="closed" value="true" />
+      <created>1736456892161</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1736456892161</updated>
+    </task>
+    <task id="LOCAL-00009" summary="VehicleRecomendation - v1.0.0 beta">
+      <option name="closed" value="true" />
+      <created>1736457070722</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1736457070723</updated>
+    </task>
+    <task id="LOCAL-00010" summary="VehicleRecomendation - v1.0.1 beta">
+      <option name="closed" value="true" />
+      <created>1736457104262</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1736457104262</updated>
+    </task>
+    <task id="LOCAL-00011" summary="VehicleRecomendation - v1.1.0 beta">
+      <option name="closed" value="true" />
+      <created>1736457190735</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1736457190735</updated>
+    </task>
+    <task id="LOCAL-00012" summary="VehicleRecomendation - v1.1.1 beta">
+      <option name="closed" value="true" />
+      <created>1736457247858</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1736457247858</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -82,5 +216,33 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Código actualizado y depurado.&#10;MenuPrincipal - v1.0.4 beta" />
     <option name="LAST_COMMIT_MESSAGE" value="Código actualizado y depurado.&#10;MenuPrincipal - v1.0.4 beta" />
+
+
+    <MESSAGE value="OriginPointDestination - v1.0.1 beta" />
+    <MESSAGE value="OriginPointDestination - v1.0.2 beta" />
+    <MESSAGE value="OriginPointDestination - v1.1.0 beta" />
+    <MESSAGE value="OriginPointDestination - v1.1.1 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.0.1 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.0.2 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.0.3 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.1.0 beta" />
+    <MESSAGE value="PuntOrigenDesti - v1.1.1 beta" />
+    <MESSAGE value="Explicación: se pide al usuario la hora en la que se encuentra y a partir de eso se compara con un if-else si la hora ha sido puesta correctamente y se avisa al usuario, si pertenece a la franja nocturna se le informa agrega al precio el incremento de nocturnidad, sino no se le aplica HoraActual - v.1.0.0 beta" />
+    <MESSAGE value="&#10;Se agregan comentarios para la fácil comprensión y se cambia de lugar la generación de variables para que sea mas fácil de encontrar&#10;HoraActual - v.1.0.1 beta" />
+    <MESSAGE value="Se agrega un comentario y se modifican algunos sout&#10;HoraActual - v.1.0.2 beta" />
+    <MESSAGE value="Se cambia el método de void a boolean ya que se ha de devolver la variable para utilizar en RecomendacionVehiculo, se ordena las variables por su tipo, se agrega la variable extraNoche y se convierte en true cuando la hora forma parte del horario nocturno.&#10;HoraActual - v.1.1.0 beta" />
+    <MESSAGE value="Código depurado y optimizado.&#10;HoraActual - v.1.1.1 beta" />
+    <MESSAGE value="HoraActualCatala - v1.0.0 beta" />
+    <MESSAGE value="HoraActualCatala - v1.1.0 beta" />
+    <MESSAGE value="HoraActualCatala - v1.1.1 beta" />
+    <MESSAGE value="ActualTime - v1.0.0 beta" />
+    <MESSAGE value="ActualTime - v1.1.0 beta" />
+    <MESSAGE value="ActualTime - v1.1.1 beta" />
+    <MESSAGE value="HoraActual - v1.1.1 beta" />
+    <MESSAGE value="Código actualizado y depurado. PuntoOrigenDestino - v1.1.2 beta" />
+    <MESSAGE value=" PuntOrigeDesti - v1.1.2 beta" />
+    <MESSAGE value="OriginPointDestination - v1.1.2 beta" />
+    <option name="LAST_COMMIT_MESSAGE" value="OriginPointDestination - v1.1.2 beta" />
+
   </component>
 </project>
