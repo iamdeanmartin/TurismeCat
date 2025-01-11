@@ -4,7 +4,6 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-
     <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="" />
 
     <option name="SHOW_DIALOG" value="false" />
@@ -16,12 +15,24 @@
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
 
-        <entry key="$PROJECT_DIR$" value="1.-MenuPrincipal" />
-
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "iamdeanmartin"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/LaSalleGracia-Programacio/24-25-pr-ctica-i-dean-martin-y-pol-gonzalez.git",
+    "accountId": "2783df51-7904-44ee-929b-a936e1e2204b"
+  }
+}]]></component>
+=======
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
     &quot;state&quot;: &quot;OPEN&quot;,
@@ -34,6 +45,7 @@
     &quot;accountId&quot;: &quot;2783df51-7904-44ee-929b-a936e1e2204b&quot;
   }
 }</component>
+
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
 }</component>
@@ -202,6 +214,9 @@
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="Código actualizado y depurado.&#10;MenuPrincipal - v1.0.4 beta" />
+    <option name="LAST_COMMIT_MESSAGE" value="Código actualizado y depurado.&#10;MenuPrincipal - v1.0.4 beta" />
+
 
     <MESSAGE value="OriginPointDestination - v1.0.1 beta" />
     <MESSAGE value="OriginPointDestination - v1.0.2 beta" />
