@@ -1,0 +1,159 @@
+Index: Proyecto TurismeCat/src/Main.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n    }\n    //METODO. 1\n    public static void MenuPrincipal(String nombre) { //Metodo en Español\n        Scanner scanner = new Scanner(System.in);\n        //Variable Numerica\n        int opcion = 0;\n\n        //Variable Boleana\n        boolean opcionValida = false;\n\n        while (!opcionValida) {\n            System.out.println(\"Elija la opción deseada entre las disponibles (1-4):\\n1. Viaje Planeado...\" +\n                    \"\\n2. Necesito recomendación...\\n3. Retroceder...\\n4. Salir...\");\n\n            opcion = scanner.nextInt();\n\n            switch (opcion) {\n                case 1:\n                    PuntoOrigenDestino(nombre);\n                    System.out.println();\n                    HoraActual();\n                    System.out.println();\n                    RecomendacionVehiculo(nombre);\n                    System.out.println();\n                    EleccionRiders(nombre);\n                    System.out.println();\n                    MensajeDespedida(nombre);\n                    opcionValida = true; // Cuando el valor es correcto actua como salida\n                    break;\n\n                case 2:\n                    PuntoRecomendacionDestino(nombre);\n                    System.out.println();\n                    HoraActual();\n                    System.out.println();\n                    RecomendacionVehiculo(nombre);\n                    System.out.println();\n                    EleccionRiders(nombre);\n                    System.out.println();\n                    MensajeDespedida(nombre);\n                    opcionValida = true;\n                    break;\n\n                case 3:\n                    //METODO DE RETROCEDER\n\n                    opcionValida = true;\n                    break;\n\n                case 4:\n                    MensajeDespedida(nombre);\n                    opcionValida = true;\n                    break;\n\n                default:\n                    System.out.println(\"¡¡ERROR!! Por favor, elige una opción válida...\");\n                    break;\n            }\n        }\n    }\n\n    //He creado aquí los metodos para que no salgan errores aunq esten vacios.\n    public static void PuntoOrigenDestino(String nombre) {\n        //Metodo en Español\n    }\n    public static void HoraActual() {\n        //Metodo en Español\n    }\n    public static void RecomendacionVehiculo(String nombre) {\n        //Metodo en Español\n    }\n    public static void EleccionRiders(String nombre) {\n        //Metodo en Español\n    }\n    public static void MensajeDespedida(String nombre) {\n        //Metodo en Español\n    }\n    public static void PuntoRecomendacionDestino(String nombre) {\n        //Metodo en Español\n    }\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/Proyecto TurismeCat/src/Main.java b/Proyecto TurismeCat/src/Main.java
+--- a/Proyecto TurismeCat/src/Main.java	(revision d904c0b43c2ec2bd50135b6c155a2c72c6ab2348)
++++ b/Proyecto TurismeCat/src/Main.java	(date 1736450567300)
+@@ -1,85 +1,0 @@
+-import java.util.Scanner;
+-
+-public class Main {
+-    public static void main(String[] args) {
+-    }
+-    //METODO. 1
+-    public static void MenuPrincipal(String nombre) { //Metodo en Español
+-        Scanner scanner = new Scanner(System.in);
+-        //Variable Numerica
+-        int opcion = 0;
+-
+-        //Variable Boleana
+-        boolean opcionValida = false;
+-
+-        while (!opcionValida) {
+-            System.out.println("Elija la opción deseada entre las disponibles (1-4):\n1. Viaje Planeado..." +
+-                    "\n2. Necesito recomendación...\n3. Retroceder...\n4. Salir...");
+-
+-            opcion = scanner.nextInt();
+-
+-            switch (opcion) {
+-                case 1:
+-                    PuntoOrigenDestino(nombre);
+-                    System.out.println();
+-                    HoraActual();
+-                    System.out.println();
+-                    RecomendacionVehiculo(nombre);
+-                    System.out.println();
+-                    EleccionRiders(nombre);
+-                    System.out.println();
+-                    MensajeDespedida(nombre);
+-                    opcionValida = true; // Cuando el valor es correcto actua como salida
+-                    break;
+-
+-                case 2:
+-                    PuntoRecomendacionDestino(nombre);
+-                    System.out.println();
+-                    HoraActual();
+-                    System.out.println();
+-                    RecomendacionVehiculo(nombre);
+-                    System.out.println();
+-                    EleccionRiders(nombre);
+-                    System.out.println();
+-                    MensajeDespedida(nombre);
+-                    opcionValida = true;
+-                    break;
+-
+-                case 3:
+-                    //METODO DE RETROCEDER
+-
+-                    opcionValida = true;
+-                    break;
+-
+-                case 4:
+-                    MensajeDespedida(nombre);
+-                    opcionValida = true;
+-                    break;
+-
+-                default:
+-                    System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
+-                    break;
+-            }
+-        }
+-    }
+-
+-    //He creado aquí los metodos para que no salgan errores aunq esten vacios.
+-    public static void PuntoOrigenDestino(String nombre) {
+-        //Metodo en Español
+-    }
+-    public static void HoraActual() {
+-        //Metodo en Español
+-    }
+-    public static void RecomendacionVehiculo(String nombre) {
+-        //Metodo en Español
+-    }
+-    public static void EleccionRiders(String nombre) {
+-        //Metodo en Español
+-    }
+-    public static void MensajeDespedida(String nombre) {
+-        //Metodo en Español
+-    }
+-    public static void PuntoRecomendacionDestino(String nombre) {
+-        //Metodo en Español
+-    }
+-}
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"2580969f-fbaf-4acf-8c60-7a282295000f\" name=\"Changes\" comment=\"\" />\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$\" value=\"prueba1\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 0\n}</component>\n  <component name=\"ProjectId\" id=\"2qP05pyy1g3jKcgcZQcKm8tTKHI\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\">{\n  &quot;keyToString&quot;: {\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\n    &quot;git-widget-placeholder&quot;: &quot;1.-MenuPrincipal&quot;,\n    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\n  }\n}</component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23339.11\" />\n        <option value=\"bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23339.11\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"2580969f-fbaf-4acf-8c60-7a282295000f\" name=\"Changes\" comment=\"\" />\n      <created>1734548722633</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1734548722633</updated>\n      <workItem from=\"1734548723728\" duration=\"132000\" />\n      <workItem from=\"1734548870726\" duration=\"2224000\" />\n      <workItem from=\"1734639404479\" duration=\"809000\" />\n      <workItem from=\"1734640337221\" duration=\"768000\" />\n      <workItem from=\"1734946291674\" duration=\"2802000\" />\n      <workItem from=\"1734951675406\" duration=\"140000\" />\n      <workItem from=\"1734951833041\" duration=\"200000\" />\n      <workItem from=\"1736413049492\" duration=\"117000\" />\n      <workItem from=\"1736413334365\" duration=\"114000\" />\n    </task>\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision d904c0b43c2ec2bd50135b6c155a2c72c6ab2348)
++++ b/.idea/workspace.xml	(date 1736450567682)
+@@ -4,7 +4,10 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="" />
++    <list default="true" id="2580969f-fbaf-4acf-8c60-7a282295000f" name="Changes" comment="">
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/Proyecto TurismeCat/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/Proyecto TurismeCat/src/Main.java" afterDir="false" />
++    </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+@@ -13,7 +16,7 @@
+   <component name="Git.Settings">
+     <option name="RECENT_BRANCH_BY_REPOSITORY">
+       <map>
+-        <entry key="$PROJECT_DIR$" value="prueba1" />
++        <entry key="$PROJECT_DIR$" value="1.-MenuPrincipal" />
+       </map>
+     </option>
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+@@ -39,6 +42,21 @@
+     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+   }
+ }</component>
++  <component name="RunManager">
++    <configuration default="true" type="JetRunConfigurationType">
++      <module name="24-25-pr-ctica-i-dean-martin-y-pol-gonzalez" />
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
++    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
++      <module name="24-25-pr-ctica-i-dean-martin-y-pol-gonzalez" />
++      <option name="filePath" />
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
++  </component>
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+@@ -64,6 +82,8 @@
+       <workItem from="1734951833041" duration="200000" />
+       <workItem from="1736413049492" duration="117000" />
+       <workItem from="1736413334365" duration="114000" />
++      <workItem from="1736413498694" duration="251000" />
++      <workItem from="1736449865070" duration="701000" />
+     </task>
+     <servers />
+   </component>
