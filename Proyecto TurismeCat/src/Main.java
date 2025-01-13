@@ -12,6 +12,7 @@ public class Main {
 
         /**Variable Boleana*/
         boolean opcionValida = false;
+        boolean nombreEncontrado = false;
 
         /**Inicio Programa*/
         System.out.println("Escoge el idioma que le corresponda / " +
@@ -26,7 +27,14 @@ public class Main {
                 case 1:
 
                     System.out.println("Benvingut a TurismeCat. Introdueix el teu nom...");
-                    nombre = scanner.nextLine();
+                    do {
+                        nombre = scanner.nextLine();
+                        if (nombre.equals("")) {
+                            System.out.println("Introdueix un nom vàlid.");
+                        } else {
+                            nombreEncontrado = true;
+                        }
+                    } while (!nombreEncontrado);
 
                     /**Llamada metodos*/
                     MenuPrincipalCatalan(nombre);
@@ -37,7 +45,14 @@ public class Main {
                 case 2:
 
                     System.out.println("Bienvenido a TurismeCat. Introduce tu nombre por favor...");
-                    nombre = scanner.nextLine();
+                    do {
+                        nombre = scanner.nextLine();
+                        if (nombre.equals("")) {
+                            System.out.println("Introduce un nombre válido.");
+                        } else {
+                            nombreEncontrado = true;
+                        }
+                    } while (!nombreEncontrado);
 
                     /**LLamada métodos*/
                     MenuPrincipal(nombre);
@@ -48,7 +63,14 @@ public class Main {
                 case 3:
 
                     System.out.println("Welcome to TurismeCat. Please enter your name...");
-                    nombre = scanner.nextLine();
+                    do {
+                        nombre = scanner.nextLine();
+                        if (nombre.equals("")) {
+                            System.out.println("Introduce a valid name.");
+                        } else {
+                            nombreEncontrado = true;
+                        }
+                    } while (!nombreEncontrado);
 
                     /**LLamada Metodos*/
                     InitialMenu(nombre);
@@ -81,7 +103,7 @@ public class Main {
 
         while (!opcionValida) {
 
-            System.out.println("Elige la opción deseada entre las disponibles (1-4):\n1.Viaje Planeado..." +
+            System.out.println("Elige la opción deseada entre las disponibles (1-3):\n1.Viaje Planeado..." +
                     "\n2.Necesito recomendación...\n3.Salir...");
 
             opcion = scanner.nextInt();
@@ -139,7 +161,7 @@ public class Main {
 
         while (!opcionValida) {
 
-            System.out.println("Tria l'opció desitjada entre les disponibles (1-4):\n1.Viatge planejat...\n" +
+            System.out.println("Tria l'opció desitjada entre les disponibles (1-34):\n1.Viatge planejat...\n" +
                     "2.Necessito recomanació... \n3.Sortir...  ");
 
             opcion = scanner.nextInt();
@@ -195,7 +217,7 @@ public class Main {
 
         while (!validOption) {
 
-            System.out.println("Choose the desired option from the available ones (1-4):\n1.Planned Trip...\n" +
+            System.out.println("Choose the desired option from the available ones (1-3):\n1.Planned Trip...\n" +
                     "2.I need a recommendation... \n3.Exit...");
 
             opcion = scanner.nextInt();
@@ -286,7 +308,7 @@ public class Main {
 
                     System.out.println("Escoge entre estas opciones:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
+                        System.out.println(lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
                     }
 
                     while (!confirmado) {
@@ -310,7 +332,7 @@ public class Main {
 
                     System.out.println("Escoge entre estas opciones:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado) {
@@ -334,7 +356,7 @@ public class Main {
 
                     System.out.println("Escoge entre estas opciones:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado) {
@@ -370,7 +392,7 @@ public class Main {
 
                         System.out.println("Escoge entre estas opciones:");
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
-                            System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                            System.out.println(lugaresHistoricos[i]);
                         }
 
                         while (!confirmado2) {
@@ -398,7 +420,7 @@ public class Main {
 
                         System.out.println("Escoge entre estas opciones:");
                         for (int i = 0; i < zonasNaturales.length; i++) {
-                            System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                            System.out.println(zonasNaturales[i]);
                         }
 
                         while (!confirmado2) {
@@ -428,7 +450,7 @@ public class Main {
 
                         System.out.println("Escoge entre estas opciones:");
                         for (int i = 0; i < ocio.length; i++) {
-                            System.out.println((i + 1) + ". " + ocio[i]);
+                            System.out.println(ocio[i]);
                         }
 
                         while (!confirmado2) {
@@ -493,7 +515,7 @@ public class Main {
                 "Platja de la Barceloneta", "Parc de Cervantes"
         };
 
-        System.out.println("A continuació se't mostraran uns filtres a triar.\nEscull un i determina en quina localització et trobes ara mateix (1-3):\n1.Llocs històrics\n2.Zones naturals\n3.Oci\n4.Sortir");
+        System.out.println("A continuació se't mostraran uns filtres a triar.\nEscull un i determina en quina localització et trobes ara mateix (1-4):\n1.Llocs històrics\n2.Zones naturals\n3.Oci\n4.Sortir");
 
         opcion = scanner.nextInt();
 
@@ -506,7 +528,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                        System.out.println(lugaresHistoricos[i]);
                     }
 
                     while (!confirmado) {
@@ -530,7 +552,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado) {
@@ -554,7 +576,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado) {
@@ -591,7 +613,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                        System.out.println(lugaresHistoricos[i]);
                     }
 
                     while (!confirmado2) {
@@ -621,7 +643,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado2) {
@@ -651,7 +673,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado2) {
@@ -728,7 +750,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                        System.out.println(lugaresHistoricos[i]);
                     }
 
                     while (!confirmado) {
@@ -751,7 +773,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado) {
@@ -774,7 +796,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado) {
@@ -810,7 +832,7 @@ public class Main {
                 case 1:
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                        System.out.println(lugaresHistoricos[i]);
                     }
 
                     while (!confirmado2) {
@@ -841,7 +863,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado2) {
@@ -872,7 +894,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado2) {
@@ -946,7 +968,7 @@ public class Main {
 
                     System.out.println("Escoge entre estas opciones:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
+                        System.out.println(lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
                     }
 
                     while (!confirmado) {
@@ -969,7 +991,7 @@ public class Main {
 
                     System.out.println("Escoge entre estas opciones:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado) {
@@ -992,7 +1014,7 @@ public class Main {
 
                     System.out.println("Escoge entre estas opciones:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado) {
@@ -1167,7 +1189,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                        System.out.println(lugaresHistoricos[i]);
                     }
 
                     while (!confirmado) {
@@ -1190,7 +1212,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado) {
@@ -1213,7 +1235,7 @@ public class Main {
 
                     System.out.println("Escull entre aquestes opcions:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado) {
@@ -1392,7 +1414,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println((i + 1) + ". " + lugaresHistoricos[i]);
+                        System.out.println(lugaresHistoricos[i]);
                     }
 
                     while (!confirmado) {
@@ -1415,7 +1437,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println((i + 1) + ". " + zonasNaturales[i]);
+                        System.out.println(zonasNaturales[i]);
                     }
 
                     while (!confirmado) {
@@ -1438,7 +1460,7 @@ public class Main {
 
                     System.out.println("Choose from the following options:");
                     for (int i = 0; i < ocio.length; i++) {
-                        System.out.println((i + 1) + ". " + ocio[i]);
+                        System.out.println(ocio[i]);
                     }
 
                     while (!confirmado) {
