@@ -18,6 +18,7 @@ public class Main {
         System.out.println("Escoge el idioma que le corresponda / " +
                 "Choose the language that corresponds to you (1-4):\n1.Catalán/Catalan...\n2.Español/Spanish...\n3.Inglés/English...\n4.Salir...");
 
+
         while (!opcionValida) {
 
             opcion = scanner.nextInt();
@@ -161,7 +162,7 @@ public class Main {
 
         while (!opcionValida) {
 
-            System.out.println("Tria l'opció desitjada entre les disponibles (1-34):\n1.Viatge planejat...\n" +
+            System.out.println("Tria l'opció desitjada entre les disponibles (1-3):\n1.Viatge planejat...\n" +
                     "2.Necessito recomanació... \n3.Sortir...  ");
 
             opcion = scanner.nextInt();
@@ -737,7 +738,7 @@ public class Main {
         };
 
 
-        System.out.println("The following filters will be shown. Choose one and determine where you are currently (1-3):\n1.Historical places\n2.Natural areas\n3.Leisure\n4.Exit");
+        System.out.println("The following filters will be shown. Choose one and determine where you are currently (1-4):\n1.Historical places\n2.Natural areas\n3.Leisure\n4.Exit");
 
         opcion = scanner.nextInt();
 
@@ -1401,7 +1402,7 @@ public class Main {
         boolean opcionValida = false;
 
 
-        System.out.println("The following filters will be shown. Choose one and determine where you are currently (1-3):\n1.Historical places\n2.Natural areas\n3.Leisure\n4.Exit");
+        System.out.println("The following filters will be shown. Choose one and determine where you are currently (1-4):\n1.Historical places\n2.Natural areas\n3.Leisure\n4.Exit");
 
         opcion = scanner.nextInt();
 
