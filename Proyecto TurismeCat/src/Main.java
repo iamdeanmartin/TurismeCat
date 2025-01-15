@@ -1791,12 +1791,13 @@ public class Main {
             System.out.println("4. Premium " + precioPremium + "$");
             System.out.println("5. Inclusiu (Habilitat per a persones amb mobilitat reduïda) " + precioInclusivo + "$");
 
-            while (opcion < 1 || opcion > 5) { /**Validación para asegurar que el usuario elige una opción válida*/
-                opcion = scanner.nextInt();
-                if (opcion < 1 || opcion > 5) {
-                    System.out.println("Opció no vàlida. Torna-ho a intentar...");
+                while (opcion < 1 || opcion > 5) { /**Validación para asegurar que el usuario elige una opción válida*/
+                    opcion = scanner.nextInt();
+                    if (opcion < 1 || opcion > 5) {
+                        System.out.println("Opció no vàlida. Torna-ho a intentar...");
+                    }
                 }
-            }
+
 
             scanner.nextLine();
 
@@ -2164,39 +2165,47 @@ public class Main {
 
         while (true) { /**Se elije un rider*/
 
-            for (int j = 0; j < 3; j++) {
-                int indice = ridersAleatorios[j];
-                System.out.println("\n" + (j + 1) + ". " + nombres[indice] + " \n- " + descripciones[indice] + " \n- Valoración: " + valoraciones[indice]);
-            }
+                for (int j = 0; j < 3; j++) {
+                    int indice = ridersAleatorios[j];
+                    System.out.println("\n" + (j + 1) + ". " + nombres[indice] + " \n- " + descripciones[indice] + " \n- Valoración: " + valoraciones[indice]);
+                }
 
-            while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+            if (scanner.hasNextInt()) {
                 opcion = scanner.nextInt();
-                if (opcion < 1 || opcion > 3) {
-                    System.out.println("Opción no válida. Intenta de nuevo...");
+                scanner.nextLine();
+
+                while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+                    opcion = scanner.nextInt();
+                    if (opcion < 1 || opcion > 3) {
+                        System.out.println("Opción no válida. Intenta de nuevo...");
+                    }
                 }
-            }
 
-            scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
+                scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
 
-            int indiceElegido = ridersAleatorios[opcion - 1];
+                int indiceElegido = ridersAleatorios[opcion - 1];
 
-            System.out.println("\nHas elegido a: " + nombres[indiceElegido]);
+                System.out.println("\nHas elegido a: " + nombres[indiceElegido]);
 
-            while (!confirmado) {
-                System.out.println("¿Estás seguro/A de su elección? (si/no): ");
-                confirmacion = scanner.nextLine();
-                if (confirmacion.equalsIgnoreCase("si")) {
-                    confirmado = true;
-                } else if (confirmacion.equalsIgnoreCase("no")) {
-                    System.out.println("Has cancelado la elección. Elige nuevamente...");
-                    opcion = 0;  /**Reiniciamos la opción para permitir una nueva elección*/
+                while (!confirmado) {
+                    System.out.println("¿Estás seguro/A de su elección? (si/no): ");
+                    confirmacion = scanner.nextLine();
+                    if (confirmacion.equalsIgnoreCase("si")) {
+                        confirmado = true;
+                    } else if (confirmacion.equalsIgnoreCase("no")) {
+                        System.out.println("Has cancelado la elección. Elige nuevamente...");
+                        opcion = 0;  /**Reiniciamos la opción para permitir una nueva elección*/
+                        break;
+                    } else {
+                        System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar.");
+                    }
+                }
+                if (confirmado) {
                     break;
-                } else {
-                    System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar.");
                 }
-            }
-            if (confirmado) {
-                break;
+            } else {
+            System.out.println("Opción no válida. Vuelve a intentarlo...");
+            scanner.nextLine();
             }
         }
     }
@@ -2270,36 +2279,44 @@ public class Main {
                 System.out.println("\n" + (j + 1) + ". " + nombres[indice] + " \n- " + descripciones[indice] + " \n- Valoració: " + valoraciones[indice]);
             }
 
-            while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+            if (scanner.hasNextInt()) {
                 opcion = scanner.nextInt();
-                if (opcion < 1 || opcion > 3) {
-                    System.out.println("Opció no vàlida. Torneu-ho a intentar.");
+                scanner.nextLine();
+
+                while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+                    opcion = scanner.nextInt();
+                    if (opcion < 1 || opcion > 3) {
+                        System.out.println("Opció no vàlida. Torneu-ho a intentar.");
+                    }
                 }
-            }
 
-            scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
+                scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
 
-            int indiceElegido = ridersAleatorios[opcion - 1];
+                int indiceElegido = ridersAleatorios[opcion - 1];
 
-            System.out.println("\nHeu triat a: " + nombres[indiceElegido]);
+                System.out.println("\nHeu triat a: " + nombres[indiceElegido]);
 
 
-            while (!confirmado) {
-                System.out.println("Esteu segurs/es de la vostra elecció? (si/no): ");
-                confirmacion = scanner.nextLine();
+                while (!confirmado) {
+                    System.out.println("Esteu segurs/es de la vostra elecció? (si/no): ");
+                    confirmacion = scanner.nextLine();
 
-                if (confirmacion.equalsIgnoreCase("si")) {
-                    confirmado = true;
-                } else if (confirmacion.equalsIgnoreCase("no")) {
-                    System.out.println("Heu cancel·lat l'elecció. Trieu novament.");
-                    opcion = 0;  /**Reiniciamos la opción para permitir una nueva elección*/
+                    if (confirmacion.equalsIgnoreCase("si")) {
+                        confirmado = true;
+                    } else if (confirmacion.equalsIgnoreCase("no")) {
+                        System.out.println("Heu cancel·lat l'elecció. Trieu novament.");
+                        opcion = 0;  /**Reiniciamos la opción para permitir una nueva elección*/
+                        break;
+                    } else {
+                        System.out.println("Si us plau, introduïu 'si' per confirmar o 'no' per cancel·lar.");
+                    }
+                }
+                if (confirmado) {
                     break;
-                } else {
-                    System.out.println("Si us plau, introduïu 'si' per confirmar o 'no' per cancel·lar.");
                 }
-            }
-            if (confirmado) {
-                break;
+            } else {
+                System.out.println("Opció no vàlida. Torna-ho a intentar...");
+                scanner.nextLine();
             }
         }
     }
@@ -2371,37 +2388,45 @@ public class Main {
                 System.out.println("\n" + (j + 1) + ". " + nombres[indice] + " \n- " + descripciones[indice] + " \n- Rating: " + valoraciones[indice]);
             }
 
-            while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+            if (scanner.hasNextInt()) {
                 opcion = scanner.nextInt();
-                if (opcion < 1 || opcion > 3) {
-                    System.out.println("Invalid option. Please try again.");
-                    scanner.nextLine();
+                scanner.nextLine();
+
+                while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+                    opcion = scanner.nextInt();
+                    if (opcion < 1 || opcion > 3) {
+                        System.out.println("Invalid option. Please try again.");
+                        scanner.nextLine();
+                    }
                 }
-            }
 
-            scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
+                scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
 
-            int indiceElegido = ridersAleatorios[opcion - 1];
+                int indiceElegido = ridersAleatorios[opcion - 1];
 
-            System.out.println("\nYou have chosen: " + nombres[indiceElegido]);
+                System.out.println("\nYou have chosen: " + nombres[indiceElegido]);
 
-            while (!confirmado) {
-                System.out.println("Are you sure about your choice? (yes/no): ");
-                confirmacion = scanner.nextLine();
+                while (!confirmado) {
+                    System.out.println("Are you sure about your choice? (yes/no): ");
+                    confirmacion = scanner.nextLine();
 
-                if (confirmacion.equalsIgnoreCase("yes")) {
-                    confirmado = true;
-                } else if (confirmacion.equalsIgnoreCase("no")) {
-                    System.out.println("You have canceled the choice. Please choose again.");
-                    opcion = 0;   /**Reiniciamos la opción para permitir una nueva elección*/
+                    if (confirmacion.equalsIgnoreCase("yes")) {
+                        confirmado = true;
+                    } else if (confirmacion.equalsIgnoreCase("no")) {
+                        System.out.println("You have canceled the choice. Please choose again.");
+                        opcion = 0;   /**Reiniciamos la opción para permitir una nueva elección*/
+                        break;
+                    } else {
+                        System.out.println("Please enter 'yes' to confirm or 'no' to cancel.");
+                    }
+                }
+                if (confirmado) {
                     break;
-                } else {
-                    System.out.println("Please enter 'yes' to confirm or 'no' to cancel.");
                 }
-            }
-            if (confirmado) {
-                break;
-            }
+            } else {
+            System.out.println("Invalid option. Please try again...");
+            scanner.nextLine();
+        }
         }
     }
 
