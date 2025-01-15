@@ -1853,12 +1853,17 @@ public class Main {
             System.out.println("5. Inclusiu (Habilitat per a persones amb mobilitat reduïda) " + precioInclusivo + "$");
 
                 while (opcion < 1 || opcion > 5) { /**Validación para asegurar que el usuario elige una opción válida*/
-                    opcion = scanner.nextInt();
-                    if (opcion < 1 || opcion > 5) {
+                    if (scanner.hasNextInt()) {
+                        opcion = scanner.nextInt();
+                        scanner.nextLine();
+                        if (opcion < 1 || opcion > 5) {
+                            System.out.println("Opció no vàlida. Torna-ho a intentar...");
+                        }
+                    }  else {
                         System.out.println("Opció no vàlida. Torna-ho a intentar...");
+                        scanner.nextLine();
                     }
                 }
-
 
             scanner.nextLine();
 
@@ -1970,9 +1975,15 @@ public class Main {
             System.out.println("5. Inclusive (Accessible for people with reduced mobility) " + (precioInclusivo) + "$");
 
             while (opcion < 1 || opcion > 5) {
-                opcion = scanner.nextInt();
-                if (opcion < 1 || opcion > 5) {
+                if (scanner.hasNextInt()) {
+                    opcion = scanner.nextInt();
+                    scanner.nextLine();
+                    if (opcion < 1 || opcion > 5) {
+                        System.out.println("Invalid option. Please try again...");
+                    }
+                }  else {
                     System.out.println("Invalid option. Please try again...");
+                    scanner.nextLine();
                 }
             }
 
@@ -2091,9 +2102,15 @@ public class Main {
             System.out.println("5. Inclusivo (Habilitado para gente con movilidad reducida) " + (precioInclusivo) + "$");
 
             while (opcion < 1 || opcion > 5) {
-                opcion = scanner.nextInt();
-                if (opcion < 1 || opcion > 5) {
-                    System.out.println("Opción no válida. Intenta de nuevo...");
+                if (scanner.hasNextInt()) {
+                    opcion = scanner.nextInt();
+                    scanner.nextLine();
+                    if (opcion < 1 || opcion > 5) {
+                        System.out.println("Opción no válida. Intenta de nuevo...");
+                    }
+                } else {
+                    System.out.println("Opción no válida. Vuelve a intentarlo...");
+                    scanner.nextLine();
                 }
             }
 
