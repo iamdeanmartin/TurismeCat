@@ -15,82 +15,85 @@ public class Main {
         boolean nombreEncontrado = false;
 
         /**Inicio Programa*/
-        System.out.println("Escoge el idioma que le corresponda / " +
-                "Choose the language that corresponds to you (1-4):\n1.Catalán/Catalan...\n2.Español/Spanish...\n3.Inglés/English...\n4.Salir...");
+        System.out.printf("Escoge el idioma que le corresponda / " +
+                "Choose the language that corresponds to you (1-4):\n1.Catalán/Catalan...\n2.Español/Spanish...\n3.Inglés/English...\n4.Salir...\n");
 
 
         while (!opcionValida) {
+            if (scanner.hasNextInt()) {
+                opcion = scanner.nextInt();
+                scanner.nextLine();
 
-            opcion = scanner.nextInt();
-            scanner.nextLine();
+                switch (opcion) {
+                    case 1:
 
-            switch (opcion) {
-                case 1:
+                        System.out.println("Benvingut a TurismeCat. Introdueix el teu nom si us plau...");
+                        do {
+                            nombre = scanner.nextLine();
+                            if (nombre.equals("")) {
+                                System.out.println("Introdueix un nom vàlid.");
+                            } else {
+                                nombreEncontrado = true;
+                            }
+                        } while (!nombreEncontrado);
 
-                    System.out.println("Benvingut a TurismeCat. Introdueix el teu nom...");
-                    do {
-                        nombre = scanner.nextLine();
-                        if (nombre.equals("")) {
-                            System.out.println("Introdueix un nom vàlid.");
-                        } else {
-                            nombreEncontrado = true;
-                        }
-                    } while (!nombreEncontrado);
+                        /**Llamada metodos*/
+                        MenuPrincipalCatalan(nombre);
+                        /**Cerrada Metodos*/
 
-                    /**Llamada metodos*/
-                    MenuPrincipalCatalan(nombre);
-                    /**Cerrada Metodos*/
+                        opcionValida = true;
+                        break;
+                    case 2:
 
-                    opcionValida = true;
-                    break;
-                case 2:
+                        System.out.println("Bienvenido a TurismeCat. Introduce tu nombre por favor...");
+                        do {
+                            nombre = scanner.nextLine();
+                            if (nombre.equals("")) {
+                                System.out.println("Introduce un nombre válido.");
+                            } else {
+                                nombreEncontrado = true;
+                            }
+                        } while (!nombreEncontrado);
 
-                    System.out.println("Bienvenido a TurismeCat. Introduce tu nombre por favor...");
-                    do {
-                        nombre = scanner.nextLine();
-                        if (nombre.equals("")) {
-                            System.out.println("Introduce un nombre válido.");
-                        } else {
-                            nombreEncontrado = true;
-                        }
-                    } while (!nombreEncontrado);
+                        /**LLamada métodos*/
+                        MenuPrincipal(nombre);
+                        /**Cerrada Métodos*/
 
-                    /**LLamada métodos*/
-                    MenuPrincipal(nombre);
-                    /**Cerrada Métodos*/
+                        opcionValida = true;
+                        break;
+                    case 3:
 
-                    opcionValida = true;
-                    break;
-                case 3:
+                        System.out.println("Welcome to TurismeCat. Please enter your name...");
+                        do {
+                            nombre = scanner.nextLine();
+                            if (nombre.equals("")) {
+                                System.out.println("Introduce a valid name.");
+                            } else {
+                                nombreEncontrado = true;
+                            }
+                        } while (!nombreEncontrado);
 
-                    System.out.println("Welcome to TurismeCat. Please enter your name...");
-                    do {
-                        nombre = scanner.nextLine();
-                        if (nombre.equals("")) {
-                            System.out.println("Introduce a valid name.");
-                        } else {
-                            nombreEncontrado = true;
-                        }
-                    } while (!nombreEncontrado);
+                        /**LLamada Metodos*/
+                        InitialMenu(nombre);
+                        /**Cerrada Metodos*/
 
-                    /**LLamada Metodos*/
-                    InitialMenu(nombre);
-                    /**Cerrada Metodos*/
+                        opcionValida = true;
+                        break;
+                    case 4:
 
-                    opcionValida = true;
-                    break;
-                case 4:
+                        MensajeDespedida(nombre);
+                        opcionValida = true;
+                        break;
+                    default:
 
-                    MensajeDespedida(nombre);
-                    opcionValida = true;
-                    break;
-                default:
-
-                    System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
+                        System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
+                }
+            } else {
+                System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
+                scanner.nextLine();
             }
         }
     }
-
 
     /**METODO. 1*/
     public static void MenuPrincipal(String nombre) { /**Metodo en Español*/
@@ -107,45 +110,51 @@ public class Main {
             System.out.println("Elige la opción deseada entre las disponibles (1-3):\n1.Viaje Planeado..." +
                     "\n2.Necesito recomendación...\n3.Salir...");
 
-            opcion = scanner.nextInt();
+            if (scanner.hasNextInt()) {
+                opcion = scanner.nextInt();
+                scanner.nextLine();
 
-            switch (opcion) {
+                switch (opcion) {
 
-                case 1:
+                    case 1:
 
-                    PuntoOrigenDestino();
-                    System.out.println();
-                    RecomendacionVehiculo();
-                    System.out.println();
-                    EleccionRiders();
-                    System.out.println();
-                    MensajeDespedida(nombre);
-                    opcionValida = true; /**Cuando el valor es correcto actua como salida.*/
-                    break;
+                        PuntoOrigenDestino();
+                        System.out.println();
+                        RecomendacionVehiculo();
+                        System.out.println();
+                        EleccionRiders();
+                        System.out.println();
+                        MensajeDespedida(nombre);
+                        opcionValida = true; /**Cuando el valor es correcto actua como salida.*/
+                        break;
 
-                case 2:
+                    case 2:
 
-                    PuntoRecomendacionDestino(nombre);
-                    System.out.println();
-                    RecomendacionVehiculo();
-                    System.out.println();
-                    EleccionRiders();
-                    System.out.println();
-                    MensajeDespedida(nombre);
-                    opcionValida = true;
-                    break;
+                        PuntoRecomendacionDestino(nombre);
+                        System.out.println();
+                        RecomendacionVehiculo();
+                        System.out.println();
+                        EleccionRiders();
+                        System.out.println();
+                        MensajeDespedida(nombre);
+                        opcionValida = true;
+                        break;
 
-                case 3:
+                    case 3:
 
-                    MensajeDespedida(nombre);
-                    opcionValida = true;
-                    break;
+                        MensajeDespedida(nombre);
+                        opcionValida = true;
+                        break;
 
-                default:
+                    default:
 
-                    System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
-                    break;
-            }
+                        System.out.println("¡¡ERROR!! Por favor, elige una opción válida...");
+                        break;
+                }
+            } else {
+            System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
+            scanner.nextLine();
+        }
         }
     }
 
@@ -165,43 +174,49 @@ public class Main {
             System.out.println("Tria l'opció desitjada entre les disponibles (1-3):\n1.Viatge planejat...\n" +
                     "2.Necessito recomanació... \n3.Sortir...  ");
 
-            opcion = scanner.nextInt();
+            if (scanner.hasNextInt()) {
+                opcion = scanner.nextInt();
+                scanner.nextLine();
 
-            switch (opcion) {
+                switch (opcion) {
 
-                case 1:
+                    case 1:
 
-                    PuntOrigenDesti();
-                    System.out.println();
-                    RecomenacioVehicle();
-                    System.out.println();
-                    EleccioRider();
-                    System.out.println();
-                    MissatgeAcomiadament(nombre);
-                    opcionValida = true;
-                    break;
+                        PuntOrigenDesti();
+                        System.out.println();
+                        RecomenacioVehicle();
+                        System.out.println();
+                        EleccioRider();
+                        System.out.println();
+                        MissatgeAcomiadament(nombre);
+                        opcionValida = true;
+                        break;
 
-                case 2:
-                    PuntRecomendacioDesti(nombre);
-                    System.out.println();
-                    RecomenacioVehicle();
-                    System.out.println();
-                    EleccioRider();
-                    System.out.println();
-                    MissatgeAcomiadament(nombre);
-                    opcionValida = true;
-                    break;
+                    case 2:
+                        PuntRecomendacioDesti(nombre);
+                        System.out.println();
+                        RecomenacioVehicle();
+                        System.out.println();
+                        EleccioRider();
+                        System.out.println();
+                        MissatgeAcomiadament(nombre);
+                        opcionValida = true;
+                        break;
 
-                case 3:
+                    case 3:
 
-                    MissatgeAcomiadament(nombre);
-                    opcionValida = true;
-                    break;
+                        MissatgeAcomiadament(nombre);
+                        opcionValida = true;
+                        break;
 
-                default:
+                    default:
 
-                    System.out.println("¡¡ERROR!! Si us plau, trieu una opció vàlida...");
-                    break;
+                        System.out.println("¡¡ERROR!! Si us plau, trieu una opció vàlida...");
+                        break;
+                }
+            } else {
+                System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
+                scanner.nextLine();
             }
         }
     }
@@ -221,44 +236,50 @@ public class Main {
             System.out.println("Choose the desired option from the available ones (1-3):\n1.Planned Trip...\n" +
                     "2.I need a recommendation... \n3.Exit...");
 
-            opcion = scanner.nextInt();
+            if (scanner.hasNextInt()) {
+                opcion = scanner.nextInt();
+                scanner.nextLine();
 
-            switch (opcion) {
+                switch (opcion) {
 
-                case 1:
+                    case 1:
 
-                    OriginPointDestination();
-                    System.out.println();
-                    vehicleRecomendation();
-                    System.out.println();
-                    RiderChoice();
-                    System.out.println();
-                    MessageFarewell(nombre);
-                    validOption = true;
-                    break;
+                        OriginPointDestination();
+                        System.out.println();
+                        vehicleRecomendation();
+                        System.out.println();
+                        RiderChoice();
+                        System.out.println();
+                        MessageFarewell(nombre);
+                        validOption = true;
+                        break;
 
-                case 2:
+                    case 2:
 
-                    RecomendationDestinationPoint(nombre);
-                    System.out.println();
-                    vehicleRecomendation();
-                    System.out.println();
-                    RiderChoice();
-                    System.out.println();
-                    MessageFarewell(nombre);
-                    validOption = true;
-                    break;
+                        RecomendationDestinationPoint(nombre);
+                        System.out.println();
+                        vehicleRecomendation();
+                        System.out.println();
+                        RiderChoice();
+                        System.out.println();
+                        MessageFarewell(nombre);
+                        validOption = true;
+                        break;
 
-                case 3:
+                    case 3:
 
-                    MessageFarewell(nombre);
-                    validOption = true;
-                    break;
+                        MessageFarewell(nombre);
+                        validOption = true;
+                        break;
 
-                default:
+                    default:
 
-                    System.out.println("¡¡ERROR!! Please choose a valid option...");
-                    break;
+                        System.out.println("¡¡ERROR!! Please choose a valid option...");
+                        break;
+                }
+            }else {
+                System.out.println("Opción no válida. Vuelve a intentarlo... / Invalid option. Please try again...");
+                scanner.nextLine();
             }
         }
     }
@@ -302,82 +323,82 @@ public class Main {
 
         while (!confirmado) { /**Bucle para punto origen*/
 
-            scanner.nextLine();
+                scanner.nextLine();
 
-            switch (opcion) {
-                case 1:
+                    switch (opcion) {
+                        case 1:
 
-                    System.out.println("Escoge entre estas opciones:");
-                    for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println(lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
-                    }
-
-                    while (!confirmado) {
-
-                        localizacionPuntoOrigen = scanner.nextLine();
-
-                        for (int i = 0; i < lugaresHistoricos.length; i++) {
-                            if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                confirmado = true; /**Hace que salga de bucle de confirmación de localización.*/
-                                System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
-                                break;
+                            System.out.println("Escoge entre estas opciones:");
+                            for (int i = 0; i < lugaresHistoricos.length; i++) {
+                                System.out.println(lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
                             }
-                        }
-                        if (!confirmado) {
-                            System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
-                        }
-                    }
-                    break;
 
-                case 2:
+                            while (!confirmado) {
 
-                    System.out.println("Escoge entre estas opciones:");
-                    for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println(zonasNaturales[i]);
-                    }
+                                localizacionPuntoOrigen = scanner.nextLine();
 
-                    while (!confirmado) {
-
-                        localizacionPuntoOrigen = scanner.nextLine();
-
-                        for (int i = 0; i < zonasNaturales.length; i++) {
-                            if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                confirmado = true;
-                                System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
-                                break;
+                                for (int i = 0; i < lugaresHistoricos.length; i++) {
+                                    if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                        confirmado = true; /**Hace que salga de bucle de confirmación de localización.*/
+                                        System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
+                                        break;
+                                    }
+                                }
+                                if (!confirmado) {
+                                    System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
+                                }
                             }
-                        }
-                        if (!confirmado) {
-                            System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
-                        }
-                    }
-                    break;
+                            break;
 
-                case 3:
+                        case 2:
 
-                    System.out.println("Escoge entre estas opciones:");
-                    for (int i = 0; i < ocio.length; i++) {
-                        System.out.println(ocio[i]);
-                    }
-
-                    while (!confirmado) {
-                        localizacionPuntoOrigen = scanner.nextLine();
-
-                        for (int i = 0; i < ocio.length; i++) {
-                            if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                confirmado = true;
-                                System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
-                                break;
+                            System.out.println("Escoge entre estas opciones:");
+                            for (int i = 0; i < zonasNaturales.length; i++) {
+                                System.out.println(zonasNaturales[i]);
                             }
-                        }
-                        if (!confirmado) {
-                            System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
-                        }
-                    }
-                    break;
 
-                default:
-                    System.out.println("Opción no válida. Por favor, escoge una opción entre 1 y 4.");
+                            while (!confirmado) {
+
+                                localizacionPuntoOrigen = scanner.nextLine();
+
+                                for (int i = 0; i < zonasNaturales.length; i++) {
+                                    if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                        confirmado = true;
+                                        System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
+                                        break;
+                                    }
+                                }
+                                if (!confirmado) {
+                                    System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
+                                }
+                            }
+                            break;
+
+                        case 3:
+
+                            System.out.println("Escoge entre estas opciones:");
+                            for (int i = 0; i < ocio.length; i++) {
+                                System.out.println(ocio[i]);
+                            }
+
+                            while (!confirmado) {
+                                localizacionPuntoOrigen = scanner.nextLine();
+
+                                for (int i = 0; i < ocio.length; i++) {
+                                    if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                        confirmado = true;
+                                        System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
+                                        break;
+                                    }
+                                }
+                                if (!confirmado) {
+                                    System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
+                                }
+                            }
+                            break;
+
+                        default:
+                            System.out.println("Opción no válida. Por favor, escoge una opción entre 1 y 4.");
             }
 
             System.out.println("Ahora determina a dónde quieres ir. Escoge entre estas opciones:\n1.Lugares históricos\n2.Zonas naturales\n3.Ocio\n4.Salir");
@@ -386,99 +407,99 @@ public class Main {
 
             while (!confirmado2) { /**Bucle para punto destino*/
 
-                scanner.nextLine();
+                    scanner.nextLine();
 
-                switch (opcion) {
-                    case 1:
+                    switch (opcion) {
+                        case 1:
 
-                        System.out.println("Escoge entre estas opciones:");
-                        for (int i = 0; i < lugaresHistoricos.length; i++) {
-                            System.out.println(lugaresHistoricos[i]);
-                        }
+                            System.out.println("Escoge entre estas opciones:");
+                            for (int i = 0; i < lugaresHistoricos.length; i++) {
+                                System.out.println(lugaresHistoricos[i]);
+                            }
 
-                        while (!confirmado2) {
+                            while (!confirmado2) {
 
-                            localizacionPuntoDestino = scanner.nextLine();
+                                localizacionPuntoDestino = scanner.nextLine();
 
-                            if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
-                            } else {
+                                if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                    System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                                } else {
 
-                                for (int i = 0; i < lugaresHistoricos.length; i++) {
-                                    if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                                        confirmado2 = true;
-                                        System.out.println("Lugar válido, has elegido: " + localizacionPuntoDestino);
-                                        break;
+                                    for (int i = 0; i < lugaresHistoricos.length; i++) {
+                                        if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                            confirmado2 = true;
+                                            System.out.println("Lugar válido, has elegido: " + localizacionPuntoDestino);
+                                            break;
+                                        }
+                                    }
+                                    if (!confirmado2) {
+                                        System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
                                     }
                                 }
-                                if (!confirmado2) {
-                                    System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
-                                }
                             }
-                        }
-                        break;
-                    case 2:
+                            break;
+                        case 2:
 
-                        System.out.println("Escoge entre estas opciones:");
-                        for (int i = 0; i < zonasNaturales.length; i++) {
-                            System.out.println(zonasNaturales[i]);
-                        }
+                            System.out.println("Escoge entre estas opciones:");
+                            for (int i = 0; i < zonasNaturales.length; i++) {
+                                System.out.println(zonasNaturales[i]);
+                            }
 
-                        while (!confirmado2) {
+                            while (!confirmado2) {
 
-                            localizacionPuntoDestino = scanner.nextLine();
+                                localizacionPuntoDestino = scanner.nextLine();
 
-                            if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
-                            } else {
+                                if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                    System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                                } else {
 
-                                for (int i = 0; i < zonasNaturales.length; i++) {
-                                    if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                                        confirmado2 = true;
-                                        System.out.println("Lugar válido, has elegido: " + localizacionPuntoDestino);
-                                        break;
+                                    for (int i = 0; i < zonasNaturales.length; i++) {
+                                        if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                            confirmado2 = true;
+                                            System.out.println("Lugar válido, has elegido: " + localizacionPuntoDestino);
+                                            break;
+                                        }
+                                    }
+                                    if (!confirmado2) {
+                                        System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
                                     }
                                 }
-                                if (!confirmado2) {
-                                    System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
-                                }
                             }
-                        }
 
-                        break;
+                            break;
 
-                    case 3:
+                        case 3:
 
-                        System.out.println("Escoge entre estas opciones:");
-                        for (int i = 0; i < ocio.length; i++) {
-                            System.out.println(ocio[i]);
-                        }
+                            System.out.println("Escoge entre estas opciones:");
+                            for (int i = 0; i < ocio.length; i++) {
+                                System.out.println(ocio[i]);
+                            }
 
-                        while (!confirmado2) {
+                            while (!confirmado2) {
 
-                            localizacionPuntoDestino = scanner.nextLine();
+                                localizacionPuntoDestino = scanner.nextLine();
 
-                            if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
-                            } else {
+                                if (localizacionPuntoDestino.equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                    System.out.println("No puedes elegir el mismo lugar como destino que el de origen. Intenta de nuevo.");
+                                } else {
 
-                                for (int i = 0; i < ocio.length; i++) {
-                                    if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
-                                        confirmado2 = true;
-                                        System.out.println("Lugar válido, has elegido: " + localizacionPuntoDestino);
-                                        break;
+                                    for (int i = 0; i < ocio.length; i++) {
+                                        if (ocio[i].equalsIgnoreCase(localizacionPuntoDestino)) {
+                                            confirmado2 = true;
+                                            System.out.println("Lugar válido, has elegido: " + localizacionPuntoDestino);
+                                            break;
+                                        }
+                                    }
+                                    if (!confirmado2) {
+                                        System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
                                     }
                                 }
-                                if (!confirmado2) {
-                                    System.out.println("Lugar no encontrado por el sistema, inténtalo de nuevo e introuduzca el nombre de la localización...");
-                                }
                             }
-                        }
 
-                        break;
+                            break;
 
-                    default:
-                        System.out.println("Opción no válida. Por favor, escoge una opción entre 1 y 4.");
+                        default:
+                            System.out.println("Opción no válida. Por favor, escoge una opción entre 1 y 4.");
                 }
             }
         }
@@ -522,82 +543,82 @@ public class Main {
 
         while (!confirmado) {
 
-            scanner.nextLine();
+                scanner.nextLine();
 
-            switch (opcion) {
-                case 1:
+                switch (opcion) {
+                    case 1:
 
-                    System.out.println("Escull entre aquestes opcions:");
-                    for (int i = 0; i < lugaresHistoricos.length; i++) {
-                        System.out.println(lugaresHistoricos[i]);
-                    }
-
-                    while (!confirmado) {
-
-                        localizacionPuntoOrigen = scanner.nextLine();
-
+                        System.out.println("Escull entre aquestes opcions:");
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
-                            if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                confirmado = true;
-                                System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
-                                break;
+                            System.out.println(lugaresHistoricos[i]);
+                        }
+
+                        while (!confirmado) {
+
+                            localizacionPuntoOrigen = scanner.nextLine();
+
+                            for (int i = 0; i < lugaresHistoricos.length; i++) {
+                                if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                    confirmado = true;
+                                    System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                                    break;
+                                }
+                            }
+                            if (!confirmado) {
+                                System.out.println("Lloc no trobat pel sistema, intenta-ho de nou i introdueix el nom de la localització...");
                             }
                         }
-                        if (!confirmado) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou i introdueix el nom de la localització...");
-                        }
-                    }
-                    break;
+                        break;
 
-                case 2:
+                    case 2:
 
-                    System.out.println("Escull entre aquestes opcions:");
-                    for (int i = 0; i < zonasNaturales.length; i++) {
-                        System.out.println(zonasNaturales[i]);
-                    }
-
-                    while (!confirmado) {
-
-                        localizacionPuntoOrigen = scanner.nextLine();
-
+                        System.out.println("Escull entre aquestes opcions:");
                         for (int i = 0; i < zonasNaturales.length; i++) {
-                            if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                confirmado = true;
-                                System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
-                                break;
+                            System.out.println(zonasNaturales[i]);
+                        }
+
+                        while (!confirmado) {
+
+                            localizacionPuntoOrigen = scanner.nextLine();
+
+                            for (int i = 0; i < zonasNaturales.length; i++) {
+                                if (zonasNaturales[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                    confirmado = true;
+                                    System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                                    break;
+                                }
+                            }
+                            if (!confirmado) {
+                                System.out.println("Lloc no trobat pel sistema, intenta-ho de nou i introdueix el nom de la localització...");
                             }
                         }
-                        if (!confirmado) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou i introdueix el nom de la localització...");
-                        }
-                    }
-                    break;
+                        break;
 
-                case 3:
+                    case 3:
 
-                    System.out.println("Escull entre aquestes opcions:");
-                    for (int i = 0; i < ocio.length; i++) {
-                        System.out.println(ocio[i]);
-                    }
-
-                    while (!confirmado) {
-                        localizacionPuntoOrigen = scanner.nextLine();
-
+                        System.out.println("Escull entre aquestes opcions:");
                         for (int i = 0; i < ocio.length; i++) {
-                            if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                confirmado = true;
-                                System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
-                                break;
+                            System.out.println(ocio[i]);
+                        }
+
+                        while (!confirmado) {
+                            localizacionPuntoOrigen = scanner.nextLine();
+
+                            for (int i = 0; i < ocio.length; i++) {
+                                if (ocio[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
+                                    confirmado = true;
+                                    System.out.println("Lloc vàlid, has escollit: " + localizacionPuntoOrigen);
+                                    break;
+                                }
+                            }
+                            if (!confirmado) {
+                                System.out.println("Lloc no trobat pel sistema, intenta-ho de nou i introdueix el nom de la localització...");
                             }
                         }
-                        if (!confirmado) {
-                            System.out.println("Lloc no trobat pel sistema, intenta-ho de nou i introdueix el nom de la localització...");
-                        }
-                    }
-                    break;
+                        break;
 
-                default:
-                    System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
+                    default:
+                        System.out.println("Opció no vàlida. Si us plau, escull una opció entre 1 i 4.");
             }
         }
 
@@ -1609,19 +1630,27 @@ public class Main {
         boolean horaCorrecta = false; /**Conifirmación hora correcta*/
         boolean extraNoche = false;
 
-        System.out.println("Por favor, introduce la hora de la petición del servicio...");
+        System.out.println("Por favor, introduce solo la hora de la petición del servicio...");
 
         do {
-            hora = scanner.nextInt();
-            if (hora > 23 || hora < 0) {
-                System.out.println("¡¡La hora introducida es incorrecta!! Vuelve a intentarlo...");
-            } else if (hora >= 22 || hora < 6) {
-                horaCorrecta = true;
-                extraNoche = true;
-                System.out.println("Se agregarán " + incrementoNocturnidad + "$ debido al plus de nocturnidad...");
-            } else {
-                System.out.println("No se te aplicará la tarifa nocturna...");
-                horaCorrecta = true;
+            if (scanner.hasNextInt()) {
+                hora = scanner.nextInt();
+                scanner.nextLine();
+
+                if (hora > 23 || hora < 0) {
+                    System.out.println("¡¡La hora introducida es incorrecta!! Vuelve a intentarlo...");
+                } else if (hora >= 22 || hora < 6) {
+                    horaCorrecta = true;
+                    extraNoche = true;
+                    System.out.println("Se agregarán " + incrementoNocturnidad + "$ debido al plus de nocturnidad...");
+                } else {
+                    System.out.println("No se te aplicará la tarifa nocturna...");
+                    horaCorrecta = true;
+                }
+
+            }  else {
+            System.out.println("¡¡La hora introducida es incorrecta!! Vuelve a intentarlo solo poniendo la hora...");
+            scanner.nextLine();
             }
         } while (!horaCorrecta);
 
@@ -1640,19 +1669,27 @@ public class Main {
         boolean horaCorrecta = false;
         boolean extraNoche = false;
 
-        System.out.println("Si us plau, introdueix l'hora de la sol·licitud del servei...");
+        System.out.println("Si us plau, introdueix sols la hora de la sol·licitud del servei...");
 
         do {
-            hora = scanner.nextInt();
-            if (hora > 23 || hora < 0) {
-                System.out.println("¡¡L'hora introduïda és incorrecta!! Torna-ho a intentar...");
-            } else if (hora >= 22 || hora < 6) {
-                horaCorrecta = true;
-                extraNoche = true;
-                System.out.println("S'hi afegiràn " + incrementoNocturnitat + "$ degut al plus de nocturnitat...");
-            } else {
-                System.out.println("No s'aplicarà la tarifa nocturna...");
-                horaCorrecta = true;
+            if (scanner.hasNextInt()) {
+                hora = scanner.nextInt();
+                scanner.nextLine();
+
+                if (hora > 23 || hora < 0) {
+                    System.out.println("¡¡L'hora introduïda és incorrecta!! Torna-ho a intentar...");
+                } else if (hora >= 22 || hora < 6) {
+                    horaCorrecta = true;
+                    extraNoche = true;
+                    System.out.println("S'hi afegiràn " + incrementoNocturnitat + "$ degut al plus de nocturnitat...");
+                } else {
+                    System.out.println("No s'aplicarà la tarifa nocturna...");
+                    horaCorrecta = true;
+                }
+
+            }  else {
+                System.out.println("¡¡L'hora introduïda és incorrecta!! Torna a intentar-ho possant només l'hora...");
+                scanner.nextLine();
             }
         } while (!horaCorrecta);
 
@@ -1675,16 +1712,23 @@ public class Main {
         System.out.println("Please enter the time of the service request...");
 
         do {
-            hour = scanner.nextInt();
-            if (hour > 23 || hour < 0) { /**La condición verifica si el valor de la hora es incorrecto.*/
-                System.out.println("!!The entered hour is incorrect!! Please try again...");
-            } else if (hour >= 22 || hour < 6) { /**bEsto muestra el incremento por nocturnidad.*/
-                correctHour = true;
-                extraNoche = true;
-                System.out.println("An additional " + nightTimeIncrease + "$ will be added due to the night time surcharge...");
-            } else { /** Condición para una hora que no se considera como hora nocturna.*/
-                System.out.println("No night time surcharge will apply...");
-                correctHour = true;
+            if (scanner.hasNextInt()) {
+                hour = scanner.nextInt();
+                scanner.nextLine();
+
+                if (hour > 23 || hour < 0) { /**La condición verifica si el valor de la hora es incorrecto.*/
+                    System.out.println("!!The entered hour is incorrect!! Please try again...");
+                } else if (hour >= 22 || hour < 6) { /**bEsto muestra el incremento por nocturnidad.*/
+                    correctHour = true;
+                    extraNoche = true;
+                    System.out.println("An additional " + nightTimeIncrease + "$ will be added due to the night time surcharge...");
+                } else { /** Condición para una hora que no se considera como hora nocturna.*/
+                    System.out.println("No night time surcharge will apply...");
+                    correctHour = true;
+                }
+            } else {
+                System.out.println("!!The entered hour is incorrect!! Please try again entering only the hour...");
+                scanner.nextLine();
             }
         } while (!correctHour);
 
