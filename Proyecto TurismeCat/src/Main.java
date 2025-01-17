@@ -1758,8 +1758,8 @@ public class Main {
 
     }
 
-
-    public static boolean ActualTime() { /**Metodo en ingles*/
+    /**Metodo en ingles*/
+    public static boolean ActualTime() {
         Scanner scanner = new Scanner(System.in);
 
         /**Variable Numérica*/
