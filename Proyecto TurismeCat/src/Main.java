@@ -1691,7 +1691,7 @@ public class Main {
         boolean horaCorrecta = false; /**Conifirmación hora correcta*/
         boolean extraNoche = false;
 
-        System.out.println("Por favor, introduce solo la hora de la petición del servicio...");
+        System.out.println("Por favor, introduce la hora de la petición del servicio...");
 
         do {
             if (scanner.hasNextInt()) {
@@ -1730,7 +1730,7 @@ public class Main {
         boolean horaCorrecta = false;
         boolean extraNoche = false;
 
-        System.out.println("Si us plau, introdueix sols la hora de la sol·licitud del servei...");
+        System.out.println("Si us plau, introdueix la hora de la sol·licitud del servei...");
 
         do {
             if (scanner.hasNextInt()) {
