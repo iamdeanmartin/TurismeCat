@@ -2,19 +2,20 @@
 import java.util.Random;
 import java.util.Scanner;
 public class Main {
+    /** El main ejecuta todo el programa.*/
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        /**Variables String*/
+        //Variables String
         String nombre = "";
 
-        /**Variables Numéricas*/
+        //Variables Numéricas
         int opcion;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean opcionValida = false;
         boolean nombreEncontrado = false;
 
-        /**Inicio Programa*/
+        //Inicio Programa
         System.out.printf("Escoge el idioma que le corresponda / " +
                 "Choose the language that corresponds to you (1-4):\n1.Catalán/Catalan...\n2.Español/Spanish...\n3.Inglés/English...\n4.Salir...\n");
 
@@ -37,9 +38,9 @@ public class Main {
                             }
                         } while (!nombreEncontrado);
 
-                        /**Llamada metodos*/
+                        //Llamada metodos
                         MenuPrincipalCatalan(nombre);
-                        /**Cerrada Metodos*/
+                        //Cerrada Metodos
 
                         opcionValida = true;
                         break;
@@ -55,9 +56,9 @@ public class Main {
                             }
                         } while (!nombreEncontrado);
 
-                        /**LLamada métodos*/
+                        //LLamada métodos
                         MenuPrincipal(nombre);
-                        /**Cerrada Métodos*/
+                        //Cerrada Métodos
 
                         opcionValida = true;
                         break;
@@ -73,9 +74,9 @@ public class Main {
                             }
                         } while (!nombreEncontrado);
 
-                        /**LLamada Metodos*/
+                        //LLamada Metodos
                         InitialMenu(nombre);
-                        /**Cerrada Metodos*/
+                        //Cerrada Metodos
 
                         opcionValida = true;
                         break;
@@ -94,15 +95,14 @@ public class Main {
             }
         }
     }
-
-    /**METODO. 1*/
-    public static void MenuPrincipal(String nombre) { /**Metodo en Español*/
+    /**El Menu Principal permite al usuario elegir la opción y almacena el seguido del programa. */
+    public static void MenuPrincipal(String nombre) {
 
         Scanner scanner = new Scanner(System.in);
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean opcionValida = false;
 
         while (!opcionValida) {
@@ -125,7 +125,7 @@ public class Main {
                         EleccionRiders();
                         System.out.println();
                         MensajeDespedida(nombre);
-                        opcionValida = true; /**Cuando el valor es correcto actua como salida.*/
+                        opcionValida = true; //Cuando el valor es correcto actua como salida.
                         break;
 
                     case 2:
@@ -158,15 +158,15 @@ public class Main {
         }
     }
 
-    /**Metodo Menu principal en catalan*/
-    public static void MenuPrincipalCatalan(String nombre) { /**Metodo en Catalán*/
+    /**Método Menu principal en catalan*/
+    public static void MenuPrincipalCatalan(String nombre) {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean opcionValida = false;
 
         while (!opcionValida) {
@@ -221,14 +221,15 @@ public class Main {
         }
     }
 
-    public static void InitialMenu(String nombre) { /**Metodo en inglés*/
+    /** Método Menú Principal en inglés. */
+    public static void InitialMenu(String nombre) {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean validOption = false;
 
         while (!validOption) {
@@ -284,23 +285,23 @@ public class Main {
         }
     }
 
-    /**METODO. 2*/
-    public static void PuntoOrigenDestino() { /**Metodo en español*/
+    /**+El método Punto Origen permite elegir al usuario donde se encuentra y donde quiere ir. */
+    public static void PuntoOrigenDestino() {
 
-        /**Variables de localización*/
+        //Variables de localización
         String localizacionPuntoOrigen = "";
         String localizacionPuntoDestino;
 
-        /**Variables booleanas*/
+        //Variables booleanas
         boolean confirmado = false;
         boolean confirmado2 = false;
 
-        /**Variable numérica*/
+        //Variable numérica
         int opcion;
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable String*/
+        //Variable String
         String[] ocio = {
                 "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
                 "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -319,7 +320,7 @@ public class Main {
 
         System.out.println("A continuación se te mostrarán unos filtros a elegir.\nEscoge uno y determina en qué localización te encuentras ahora mismo (1-3):\n1.Lugares históricos\n2.Zonas naturales\n3.Ocio");
 
-        while (!confirmado) { /**Bucle para punto origen*/
+        while (!confirmado) { //Bucle para punto origen
 
             if (scanner.hasNextInt()) {
                 opcion = scanner.nextInt();
@@ -329,7 +330,7 @@ public class Main {
 
                         System.out.println("Escoge entre estas opciones:");
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
-                            System.out.println(lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
+                            System.out.println(lugaresHistoricos[i]); //Se muestran todas las opciones del array (así en las 3 opciones).
                         }
 
                         while (!confirmado) {
@@ -338,7 +339,7 @@ public class Main {
 
                             for (int i = 0; i < lugaresHistoricos.length; i++) {
                                 if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                    confirmado = true; /**Hace que salga de bucle de confirmación de localización.*/
+                                    confirmado = true; //Hace que salga de bucle de confirmación de localización.
                                     System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
                                     break;
                                 }
@@ -406,7 +407,7 @@ public class Main {
 
                 System.out.println("Ahora determina a dónde quieres ir. Escoge entre estas opciones:\n1.Lugares históricos\n2.Zonas naturales\n3.Ocio\n4.Salir");
 
-                while (!confirmado2) { /**Bucle para punto destino*/
+                while (!confirmado2) { //Bucle para punto destino.
 
                     if (scanner.hasNextInt()) {
                         opcion = scanner.nextInt();
@@ -513,22 +514,23 @@ public class Main {
         }
     }
 
-    public static void PuntOrigenDesti() { /**Metodo en catalan*/
+    /** Método Punto Origen en Catalán. */
+    public static void PuntOrigenDesti() {
 
-        /**Variables de localización*/
+        //Variables de localización
         String localizacionPuntoOrigen = "";
         String localizacionPuntoDestino;
 
-        /**Variables booleanas*/
+        //Variables booleanas
         boolean confirmado = false;
         boolean confirmado2 = false;
 
-        /**Variable numérica*/
+        //Variable numérica
         int opcion;
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable String*/
+        //Variable String
         String[] ocio = {
                 "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
                 "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -744,22 +746,23 @@ public class Main {
         }
     }
 
-    public static void OriginPointDestination() {  /**Metodo en ingles*/
+    /** Método Punto Origen en inglés. */
+    public static void OriginPointDestination() {
 
-        /**Variables de localización*/
+        //Variables de localización
         String localizacionPuntoOrigen = "";
         String localizacionPuntoDestino = "";
 
-        /**Variables booleanas*/
+        //Variables booleanas
         boolean confirmado = false;
         boolean confirmado2 = false;
 
-        /**Variable numérica*/
+        //Variable numérica
         int opcion;
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable String*/
+        //Variable String
         String[] ocio = {
                 "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
                 "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -973,15 +976,15 @@ public class Main {
         }
     }
 
-    /**METODO 2.2*/
-    public static void PuntoRecomendacionDestino(String nombre) { /**Metodo en español*/
+    /** El método Punto Recomendación Destino permite al usuario introducir donde está y le recomienda donde ir. */
+    public static void PuntoRecomendacionDestino(String nombre) {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion;
 
-        /**Variable String*/
+        //Variable String
         String[] ocio = {
                 "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
                 "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -999,14 +1002,14 @@ public class Main {
         };
         String localizacionPuntoOrigen = "";
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean confirmado = false;
         boolean opcionValida = false;
 
         System.out.println("A continuación se te mostrarán unos filtros a elegir.\nEscoge uno y determina en qué localización te encuentras ahora mismo (1-3):\n1.Lugares históricos\n2.Zonas naturales\n3.Ocio");
 
 
-        while (!confirmado) {/**Bucle para punto origen*/
+        while (!confirmado) {//Bucle para punto origen
 
             if (scanner.hasNextInt()) {
                 opcion = scanner.nextInt();
@@ -1017,7 +1020,7 @@ public class Main {
 
                         System.out.println("Escoge entre estas opciones:");
                         for (int i = 0; i < lugaresHistoricos.length; i++) {
-                            System.out.println(lugaresHistoricos[i]); /**Se muestran todas las opciones del array (así en las 3 opciones).*/
+                            System.out.println(lugaresHistoricos[i]); //Se muestran todas las opciones del array (así en las 3 opciones).
                         }
 
                         while (!confirmado) {
@@ -1026,7 +1029,7 @@ public class Main {
 
                             for (int i = 0; i < lugaresHistoricos.length; i++) {
                                 if (lugaresHistoricos[i].equalsIgnoreCase(localizacionPuntoOrigen)) {
-                                    confirmado = true; /**Hace que salga de bucle de confirmación de localización.*/
+                                    confirmado = true; //Hace que salga de bucle de confirmación de localización.
                                     System.out.println("Lugar válido, has elegido: " + localizacionPuntoOrigen);
                                     break;
                                 }
@@ -1092,7 +1095,7 @@ public class Main {
         }
 
 
-        while (!opcionValida) { /**Permitimos que el usuario elija un filtro.*/
+        while (!opcionValida) { //Permitimos que el usuario elija un filtro.
             System.out.println();
             System.out.println("Escoge entre estas opciones a donde prefieres ir:");
             System.out.println("1. Lugares históricos");
@@ -1102,9 +1105,9 @@ public class Main {
 
             if (scanner.hasNextInt()) {
                 opcion = scanner.nextInt();
-                scanner.nextLine(); /**Limpiamos el buffer*/
+                scanner.nextLine(); //Limpiamos el buffer.
 
-                switch (opcion) { /**Recomendamos el lugar destino para el usuario.*/
+                switch (opcion) { //Recomendamos el lugar destino para el usuario.
                     case 1:
                         String lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
 
@@ -1123,7 +1126,7 @@ public class Main {
                                 opcionValida = true;
                             } else if (respuesta.equalsIgnoreCase("no")) {
                                 lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
-                                while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) { /**Nos asguramos una segunda vez ya que sino se recomienda igual*/
+                                while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) { //Nos asguramos una segunda vez ya que sino se recomienda igual.
                                     lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
                                 }
                             } else {
@@ -1205,14 +1208,15 @@ public class Main {
         }
     }
 
-    public static void PuntRecomendacioDesti(String nom) {  /**Metodo en catalan*/
+    /** Método Punto Recomendación Destino en catalán. */
+    public static void PuntRecomendacioDesti(String nom) {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion;
 
-        /**Variable String*/
+        //Variable String
         String[] ocio = {
                 "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
                 "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -1231,7 +1235,7 @@ public class Main {
         String localizacionPuntoOrigen = "";
 
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean confirmado = false;
         boolean opcionValida = false;
 
@@ -1343,7 +1347,7 @@ public class Main {
 
                         String lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
 
-                        /** Asegurarse de que el lugar recomendado no sea el mismo que el de origen */
+                        //Asegurarse de que el lugar recomendado no sea el mismo que el de origen
                         while (lugarHistorico.equalsIgnoreCase(localizacionPuntoOrigen)) {
                             lugarHistorico = lugaresHistoricos[new Random().nextInt(lugaresHistoricos.length)];
                         }
@@ -1442,14 +1446,15 @@ public class Main {
         }
     }
 
-    public static void RecomendationDestinationPoint(String name) { /**Metodo en ingles*/
+    /** Método Punto Recomendación Destino en inglés. */
+    public static void RecomendationDestinationPoint(String name) {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion;
 
-        /**Variable String*/
+        //Variable String
         String[] ocio = {
                 "Museu Picasso", "Palau de la Música Catalana", "Museu Joan Miró", "Museu d'Art Contemporani de Barcelona",
                 "Museu del Xocolata", "Museu del Futbol Club Barcelona", "Estadi Camp Nou", "Poble Espanyol", "La Rambla",
@@ -1467,7 +1472,7 @@ public class Main {
         };
         String localizacionPuntoOrigen = "";
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean confirmado = false;
         boolean opcionValida = false;
 
@@ -1677,17 +1682,17 @@ public class Main {
         }
     }
 
-    /**METODO. 3*/
-    public static boolean HoraActual() { /**Metodo en español*/
-        /**Es necesario que sea boolean ya que necesitamos devolver la variable en el código más adelante.*/
+    /** El método Hora Actual permite al usuario introuducir la hora en la que se solicita el servicio. */
+    public static boolean HoraActual() {
+        //Es necesario que sea boolean ya que necesitamos devolver la variable en el código más adelante.
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int hora;
         double incrementoNocturnidad = 2.63; /**Se almacena el extra por nocturnidad*/
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean horaCorrecta = false; /**Conifirmación hora correcta*/
         boolean extraNoche = false;
 
@@ -1718,15 +1723,16 @@ public class Main {
         return extraNoche;
     }
 
-    public static boolean HoraActualCatala() { /**Metodo en catalan*/
+    /** Método Hora Actual en catalán. */
+    public static boolean HoraActualCatala() {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int hora;
         double incrementoNocturnitat = 2.63;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean horaCorrecta = false;
         boolean extraNoche = false;
 
@@ -1758,15 +1764,15 @@ public class Main {
 
     }
 
-    /**Metodo en ingles*/
+    /** Método Hora Actual en inglés. */
     public static boolean ActualTime() {
         Scanner scanner = new Scanner(System.in);
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int hour;
         double nightTimeIncrease = 2.63;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean correctHour = false;
         boolean extraNoche = false;
 
@@ -1777,13 +1783,13 @@ public class Main {
                 hour = scanner.nextInt();
                 scanner.nextLine();
 
-                if (hour > 23 || hour < 0) { /**La condición verifica si el valor de la hora es incorrecto.*/
+                if (hour > 23 || hour < 0) { //La condición verifica si el valor de la hora es incorrecto.
                     System.out.println("!!The entered hour is incorrect!! Please try again...");
-                } else if (hour >= 22 || hour < 6) { /**bEsto muestra el incremento por nocturnidad.*/
+                } else if (hour >= 22 || hour < 6) { //Esto muestra el incremento por nocturnidad.
                     correctHour = true;
                     extraNoche = true;
                     System.out.println("An additional " + nightTimeIncrease + "$ will be added due to the night time surcharge...");
-                } else { /** Condición para una hora que no se considera como hora nocturna.*/
+                } else { //Condición para una hora que no se considera como hora nocturna.
                     System.out.println("No night time surcharge will apply...");
                     correctHour = true;
                 }
@@ -1797,11 +1803,11 @@ public class Main {
 
     }
 
-    /**METODO. 4*/
-    public static void RecomenacioVehicle() { /** En Catalán*/
+    /** Método Recomendación Vehículo en catalán. */
+    public static void RecomenacioVehicle() {
         Scanner scanner = new Scanner(System.in);
 
-        /**Variables Numéricas*/
+        //Variables Numéricas
         double[] precioBase = {4.06, 4.12, 4.27, 4.39, 4.40, 4.54, 4.67, 4.71, 4.82, 4.95, 5.00};
         int opcion;
         int indiceElegido;
@@ -1811,18 +1817,18 @@ public class Main {
         double extraPremium = 20;
         double extraInclusivo = 12;
         double plusNocturnidad = 2.63;
-        double extraSeleccionado; /**Aquí según lo elegido se le agrega a la variable un valor para luego la muestra de información por pantalla.*/
-        double total; /**Se almacena la totalidad del precio*/
+        double extraSeleccionado; //Aquí según lo elegido se le agrega a la variable un valor para luego la muestra de información por pantalla.
+        double total; //Se almacena la totalidad del precio
 
-        /**Variable String*/
+        //Variable String
         String[] vehiculos = {"Comfort", "Eco", "XL", "Premium", "Inclusivo"};
         String confirmacion;
 
-        /**Variable boleana*/
+        //Variable boleana
         boolean confirmado = false;
         boolean extraNoche = HoraActualCatala();
 
-        Random random = new Random(); /**Permite generar números aleatorios*/
+        Random random = new Random(); //Permite generar números aleatorios
 
         System.out.println();
 
@@ -1834,12 +1840,12 @@ public class Main {
             opcion = 0;
             extraSeleccionado = 0;
 
-            double precioBaseAleatorio = precioBase[random.nextInt(precioBase.length)]; /**Necesitamos esta linea para que se
-             agregue un valor aleatorio al precio base.*/
+            double precioBaseAleatorio = precioBase[random.nextInt(precioBase.length)]; //Necesitamos esta linea para que se agregue un valor aleatorio al precio base.
 
-            /**Debemos usar este recurso de redondeo al precio no optimizar el "sout" y llegar a mostrar por pantalla
-             * números con 10 dígitos debido a los decimales.
-             */
+
+            //Debemos usar este recurso de redondeo al precio no optimizar el "sout" y llegar a mostrar por pantalla números con 10 dígitos debido a los decimales.
+
+
             double precioComfort = Math.round((precioBaseAleatorio + extraComfort) * 100.0) / 100.0;
             double precioEco = Math.round((precioBaseAleatorio + extraEco) * 100.0) / 100.0;
             double precioXL = Math.round((precioBaseAleatorio + extraXL) * 100.0) / 100.0;
@@ -1852,7 +1858,7 @@ public class Main {
             System.out.println("4. Premium " + precioPremium + "$");
             System.out.println("5. Inclusiu (Habilitat per a persones amb mobilitat reduïda) " + precioInclusivo + "$");
 
-                while (opcion < 1 || opcion > 5) { /**Validación para asegurar que el usuario elige una opción válida*/
+                while (opcion < 1 || opcion > 5) { //Validación para asegurar que el usuario elige una opción válida.
                     if (scanner.hasNextInt()) {
                         opcion = scanner.nextInt();
                         scanner.nextLine();
@@ -1869,20 +1875,20 @@ public class Main {
 
             indiceElegido = opcion - 1;
 
-            switch (indiceElegido) { /**Esto muestra el precio de cada opición cuando el usuario ya ha elegido vehículo.*/
-                case 0: /**Comfort*/
+            switch (indiceElegido) { //Esto muestra el precio de cada opición cuando el usuario ya ha elegido vehículo.
+                case 0: //Comfort
                     extraSeleccionado = extraComfort;
                     break;
-                case 1: /**Eco*/
+                case 1: //Eco
                     extraSeleccionado = extraEco;
                     break;
-                case 2: /**XL*/
+                case 2: //XL
                     extraSeleccionado = extraXL;
                     break;
-                case 3: /**Premium*/
+                case 3: //Premium
                     extraSeleccionado = extraPremium;
                     break;
-                case 4: /**Inclusivo*/
+                case 4: //Inclusivo
                     extraSeleccionado = extraInclusivo;
                     break;
             }
@@ -1896,7 +1902,7 @@ public class Main {
 
             total = Math.round(total * 100.0) / 100.0;
 
-            if (extraNoche) { /**Si hay extraNoche se muestra con un mensaje extra.*/
+            if (extraNoche) { //Si hay extraNoche se muestra con un mensaje extra.
                 indiceElegido = opcion - 1;
                 System.out.println("\nHas escollit viatjar amb l'opció: " + vehiculos[indiceElegido] + "\nPreu Base.......... " + precioBaseAleatorio +
                         "$\nPreu opció.......... " + extraSeleccionado + "$\nPreu Nocturnitat.......... " + plusNocturnidad +
@@ -1908,11 +1914,11 @@ public class Main {
 
             }
 
-            /**El usuario confirma que sigue queriendo dicha opción.*/
+            //El usuario confirma que sigue queriendo dicha opción.
             System.out.println("Estàs segur/a de la teva elecció? (si/no): ");
             while (!confirmado) {
                 confirmacion = scanner.nextLine();
-                if (confirmacion.equalsIgnoreCase("si")) { /**Esta propiedad permite que la lectura de la palabra siempre sea correcta.*/
+                if (confirmacion.equalsIgnoreCase("si")) { //Esta propiedad permite que la lectura de la palabra siempre sea correcta.
                     confirmado = true;
                 } else if (confirmacion.equalsIgnoreCase("no")) {
                     System.out.println("Has cancel·lat l'elecció. Torna a escollir...");
@@ -1924,10 +1930,11 @@ public class Main {
         }
     }
 
-    public static void vehicleRecomendation() {  /**Metodo en ingles*/
+    /** Método Recomendación Vehículo en inglés. */
+    public static void vehicleRecomendation() {
         Scanner scanner = new Scanner(System.in);
 
-        /**Variables Numéricas*/
+        //Variables Numéricas
         int opcion;
         double[] precioBase = {4.06, 4.12, 4.27, 4.39, 4.40, 4.54, 4.67, 4.71, 4.82, 4.95, 5.00};
         int indiceElegido;
@@ -1940,11 +1947,11 @@ public class Main {
         double total;
         double extraSeleccionado;
 
-        /**Variables String*/
+        //Variables String
         String[] vehiculos = {"Comfort", "Eco", "XL", "Premium", "Inclusivo"};
         String confirmacion;
 
-        /**Variable boleana*/
+        //Variable boleana
         boolean confirmado = false;
         boolean extraNoche = ActualTime();
 
@@ -2049,11 +2056,12 @@ public class Main {
         }
     }
 
-    public static void RecomendacionVehiculo() { /**Metodo en Español*/
+    /** El método Recomendación Vehículo le da la opción al usuario de elegir el vehículo para efectuar el viaje. */
+    public static void RecomendacionVehiculo() {
 
         Scanner scanner = new Scanner(System.in);
 
-        /**Variables Numéricas*/
+        //Variables Numéricas
         int opcion;
         double[] precioBase = {4.06, 4.12, 4.27, 4.39, 4.40, 4.54, 4.67, 4.71, 4.82, 4.95, 5.00};
         int indiceElegido;
@@ -2066,13 +2074,13 @@ public class Main {
         double extraSeleccionado;
         double total;
 
-        /**Variables String*/
+        //Variables String
         String[] vehiculos = {"Comfort", "Eco", "XL", "Premium", "Inclusivo"};
         String confirmacion;
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean confirmado = false;
-        boolean extraNoche = HoraActual(); /**En esta línea se hace la llamada a la introducción de la hora del servicio.*/
+        boolean extraNoche = HoraActual(); //En esta línea se hace la llamada a la introducción de la hora del servicio.
 
         Random random = new Random();
 
@@ -2082,7 +2090,7 @@ public class Main {
 
         while (!confirmado) {
 
-            /**Reinicia el total cada vez que el usuario tenga que hacer una nueva elección*/
+            //Reinicia el total cada vez que el usuario tenga que hacer una nueva elección
             total = 0;
             opcion = 0;
             extraSeleccionado = 0;
@@ -2136,19 +2144,19 @@ public class Main {
                     break;
             }
 
-            /**Si es de noche, agregar el extra por nocturnidad*/
+            //Si es de noche, agregar el extra por nocturnidad
             if (extraNoche) {
                 total += plusNocturnidad;
             }
 
-            /**Agregar el precio base y el precio del extra seleccionado*/
+            //Agregar el precio base y el precio del extra seleccionado.
             total += precioBaseAleatorio;
             total += extraSeleccionado;
 
-            /**Redondeamos a dos decimales sin usar métodos ni clases no permitidas.*/
+            //Redondeamos a dos decimales sin usar métodos ni clases no permitidas.
             total = Math.round(total * 100.0) / 100.0;
 
-            /**Mostrar el desglose del precio*/
+            //Mostrar el desglose del precio.
             if (extraNoche) {
                 System.out.println("\nHas elegido viajar con la opción: " + vehiculos[indiceElegido] +
                         "\nPrecio Base.......... " + precioBaseAleatorio + "$" +
@@ -2162,7 +2170,7 @@ public class Main {
                         "\nTotal.......... " + total + "$");
             }
 
-            /**Preguntar si el usuario está seguro*/
+            //Preguntar si el usuario está seguro.
             System.out.println("¿Estás seguro/a de tu elección? (si/no): ");
 
             while (!confirmado) {
@@ -2171,7 +2179,7 @@ public class Main {
                     confirmado = true;
                 } else if (confirmacion.equalsIgnoreCase("no")) {
                     System.out.println("Has cancelado la elección. Elige nuevamente...");
-                    break;  /**Si cancela, vuelve a comenzar el ciclo y reinicia el total*/
+                    break;  //Si cancela, vuelve a comenzar el ciclo y reinicia el total.
                 } else {
                     System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar...");
                 }
@@ -2179,16 +2187,16 @@ public class Main {
         }
     }
 
-    //METODO. 5
-    public static void EleccionRiders() { /**Metodo en español*/
+    /** El método elección rider le da la opción al usuario de elegir que conductor conducirá el coche. */
+    public static void EleccionRiders() {
 
-        Random Aleatorio = new Random(); /**Aleatorizamos el programa para que parezca mas realista*/
+        Random Aleatorio = new Random(); //Aleatorizamos el programa para que parezca mas realista.
 
-        /**Variable String*/
+        //Variable String
         String confirmacion;
         String[] nombres = {"Juan", "Ramón", "Mohammed", "Rai", "Lucía", "Paula", "Pau", "Biel",
-                "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; /**En este apartado definimos estáticamete los riders que habrán disponibles.*/
-        String[] descripciones = { /**En este otro apartado definimos sus características para que el usuario pueda tener más poder de decisión en la elección de su rider.*/
+                "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; //En este apartado definimos estáticamete los riders que habrán disponibles.
+        String[] descripciones = { //En este otro apartado definimos sus características para que el usuario pueda tener más poder de decisión en la elección de su rider.
                 "Graduado en la Universidad de Barcelona, amante de la ciudad y con un gran sentido del humor.",
                 "Le gusta estar rodeado de sus seres queridos y consigue que los viajes de larga duración se hagan más amenos.",
                 "Amante del deporte, le gusta invertir su tiempo en conocer sobre el mundo del fútbol y sus curiosidades.",
@@ -2206,18 +2214,18 @@ public class Main {
                 "Fotógrafo profesional, se dedica a capturar momentos especiales y a compartir su arte."
         };
 
-        /**Variable Numérica*/
-        int[] ridersAleatorios = new int[3]; /**Se almacenan los riders seleccionados por el random.*/
+        //Variable Numérica
+        int[] ridersAleatorios = new int[3]; //Se almacenan los riders seleccionados por el random.
         int opcion = 0;
         double[] valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3,
-                4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; /**Este último apartado otorga una puntuación a cada rider.*/
+                4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //Este último apartado otorga una puntuación a cada rider.
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean confirmado = false;
 
         Scanner scanner = new Scanner(System.in);
 
-        for (int i = 0; i < 3; i++) { /**Nos aseguramos que ningun rider se repita*/
+        for (int i = 0; i < 3; i++) { //Nos aseguramos que ningun rider se repita.
             int indice;
             boolean unico = false;
             while (!unico) {
@@ -2241,7 +2249,7 @@ public class Main {
 
         System.out.print("Selecciona el número del rider que quieres elegir (1-3): ");
 
-        while (true) { /**Se elije un rider*/
+        while (true) { //Se elije un rider.
 
                 for (int j = 0; j < 3; j++) {
                     int indice = ridersAleatorios[j];
@@ -2252,14 +2260,14 @@ public class Main {
                 opcion = scanner.nextInt();
                 scanner.nextLine();
 
-                while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+                while (opcion < 1 || opcion > 3) { //Control de errores para la elección del rider.
                     opcion = scanner.nextInt();
                     if (opcion < 1 || opcion > 3) {
                         System.out.println("Opción no válida. Intenta de nuevo...");
                     }
                 }
 
-                scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
+                scanner.nextLine(); //Limpiamos el buffer para que el programa funcione.
 
                 int indiceElegido = ridersAleatorios[opcion - 1];
 
@@ -2272,7 +2280,7 @@ public class Main {
                         confirmado = true;
                     } else if (confirmacion.equalsIgnoreCase("no")) {
                         System.out.println("Has cancelado la elección. Elige nuevamente...");
-                        opcion = 0;  /**Reiniciamos la opción para permitir una nueva elección*/
+                        opcion = 0;  //Reiniciamos la opción para permitir una nueva elección.
                         break;
                     } else {
                         System.out.println("Por favor, ingresa 'si' para confirmar o 'no' para cancelar.");
@@ -2288,17 +2296,17 @@ public class Main {
         }
     }
 
+    /** Método Elección Rider en catalán. */
+    public static void EleccioRider() {
 
-    public static void EleccioRider() { /**Metodo en catalan*/
 
-
-        Random Aleatorio = new Random(); /**Aleatorizamos el programa para que parezca mas realista*/
+        Random Aleatorio = new Random(); //Aleatorizamos el programa para que parezca mas realista.
 
         //Variable String
         String confirmacion;
         String[] nombres = {"Juan", "Ramón", "Mohammed", "Rai", "Lucía",
-                "Paula", "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; /**En este apartado definimos estáticamete los riders que habrán disponibles.*/
-        String[] descripciones = { /**En este otro apartado definimos sus características para que el usuario pueda tener más poder de decisión en la elección de su rider.*/
+                "Paula", "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; //En este apartado definimos estáticamete los riders que habrán disponibles.
+        String[] descripciones = { //En este otro apartado definimos sus características para que el usuario pueda tener más poder de decisión en la elección de su rider.
                 "Graduat a la Universitat de Barcelona, amant de la ciutat i amb un gran sentit de l'humor.",
                 "Li agrada estar envoltat dels seus éssers estimats i aconsegueix que els viatges de llarga durada siguin més amens.",
                 "Amant de l'esport, li agrada invertir el seu temps a conèixer sobre el món del futbol i les seves curiositats.",
@@ -2316,18 +2324,18 @@ public class Main {
                 "Fotògraf professional, es dedica a capturar moments especials i a compartir el seu art."
         };
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int opcion = 0;
         int[] ridersAleatorios = new int[3];
         double[] valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3, 4.7,
-                3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; /**Este último apartado otorga una puntuación a cada rider.*/
+                3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //Este último apartado otorga una puntuación a cada rider.
 
-        /**Variable Boleana*/
+        //Variable Boleana
         boolean confirmado = false;
 
         Scanner scanner = new Scanner(System.in);
 
-        for (int i = 0; i < 3; i++) { /**Nos aseguramos que ningun rider se repita*/
+        for (int i = 0; i < 3; i++) { //Nos aseguramos que ningun rider se repita.
             int indice;
             boolean unico = false;
             while (!unico) {
@@ -2350,7 +2358,7 @@ public class Main {
 
         System.out.print("Seleccioneu el número del rider que voleu triar (1-3): ");
 
-        while (true) { /**Se elije un rider*/
+        while (true) { //Se elije un rider
 
             for (int j = 0; j < 3; j++) {
                 int indice = ridersAleatorios[j];
@@ -2361,14 +2369,14 @@ public class Main {
                 opcion = scanner.nextInt();
                 scanner.nextLine();
 
-                while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+                while (opcion < 1 || opcion > 3) { //Control de errores para la elección del rider.
                     opcion = scanner.nextInt();
                     if (opcion < 1 || opcion > 3) {
                         System.out.println("Opció no vàlida. Torneu-ho a intentar.");
                     }
                 }
 
-                scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
+                scanner.nextLine(); //Limpiamos el buffer para que el programa funcione.
 
                 int indiceElegido = ridersAleatorios[opcion - 1];
 
@@ -2383,7 +2391,7 @@ public class Main {
                         confirmado = true;
                     } else if (confirmacion.equalsIgnoreCase("no")) {
                         System.out.println("Heu cancel·lat l'elecció. Trieu novament.");
-                        opcion = 0;  /**Reiniciamos la opción para permitir una nueva elección*/
+                        opcion = 0;  //Reiniciamos la opción para permitir una nueva elección.
                         break;
                     } else {
                         System.out.println("Si us plau, introduïu 'si' per confirmar o 'no' per cancel·lar.");
@@ -2399,16 +2407,16 @@ public class Main {
         }
     }
 
+    /** Método Elección Rider en inglés. */
+    public static void RiderChoice() {
 
-    public static void RiderChoice() { /**Metodo en ingles*/
-
-        Random Aleatorio = new Random();/**Aleatorizamos el programa para que parezca mas realista*/
+        Random Aleatorio = new Random();//Aleatorizamos el programa para que parezca mas realista.
 
         //Variable String
         String confirmacion;
         String[] nombres = {"Juan", "Ramón", "Mohammed", "Rai", "Lucía", "Paula",
-                "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; /**In this part we define the available riders statically.*/
-        String[] descripciones = { /**In this part we define their characteristics so the user has more decision power in choosing their rider.*/
+                "Pau", "Biel", "Alejandro", "Alexandra", "Gerard", "Pol", "Luís", "Jordi", "Francesc"}; //In this part we define the available riders statically.
+        String[] descripciones = { //In this part we define their characteristics so the user has more decision power in choosing their rider.
                 "Graduated from the University of Barcelona, a city lover with a great sense of humor.",
                 "Loves being surrounded by loved ones and makes long trips more enjoyable.",
                 "A sports fan, enjoys spending time learning about football and its trivia.",
@@ -2426,18 +2434,18 @@ public class Main {
                 "Professional photographer, dedicated to capturing special moments and sharing his art."
         };
 
-        /**Variable Numérica*/
+        //Variable Numérica
         int[] ridersAleatorios = new int[3];
         int opcion = 0;
         double[] valoraciones = {4.5, 3.8, 4.0, 5.0, 4.9, 3.5, 4.3,
-                4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; /**The last part assigns a rating to each rider.*/
+                4.7, 3.9, 5.0, 4.2, 4.4, 4.6, 3.7, 4.8}; //The last part assigns a rating to each rider.
 
-        /**Variable Boleana*/
+        //Variable Boleana.
         boolean confirmado = false;
 
         Scanner scanner = new Scanner(System.in);
 
-        for (int i = 0; i < 3; i++) { /**Nos aseguramos que ningun rider se repita*/
+        for (int i = 0; i < 3; i++) { //Nos aseguramos que ningun rider se repita.
             int indice;
             boolean unico = false;
             while (!unico) {
@@ -2470,7 +2478,7 @@ public class Main {
                 opcion = scanner.nextInt();
                 scanner.nextLine();
 
-                while (opcion < 1 || opcion > 3) { /**Control de errores para la elección del rider*/
+                while (opcion < 1 || opcion > 3) { //Control de errores para la elección del rider.
                     opcion = scanner.nextInt();
                     if (opcion < 1 || opcion > 3) {
                         System.out.println("Invalid option. Please try again.");
@@ -2478,7 +2486,7 @@ public class Main {
                     }
                 }
 
-                scanner.nextLine(); /**Limpiamos el buffer para que el programa funcione.*/
+                scanner.nextLine(); //Limpiamos el buffer para que el programa funcione.
 
                 int indiceElegido = ridersAleatorios[opcion - 1];
 
@@ -2492,7 +2500,7 @@ public class Main {
                         confirmado = true;
                     } else if (confirmacion.equalsIgnoreCase("no")) {
                         System.out.println("You have canceled the choice. Please choose again.");
-                        opcion = 0;   /**Reiniciamos la opción para permitir una nueva elección*/
+                        opcion = 0;   //Reiniciamos la opción para permitir una nueva elección.
                         break;
                     } else {
                         System.out.println("Please enter 'yes' to confirm or 'no' to cancel.");
@@ -2508,23 +2516,22 @@ public class Main {
         }
     }
 
-
-    /**METODO. 6*/
-    public static void MensajeDespedida(String nombre) { /**Metodo en español*/
+    /** El método de Mensaje Despedida finaliza el programa despidiendose del usuario. */
+    public static void MensajeDespedida(String nombre) {
 
         System.out.println("Muchísimas gracias por haber trabajado con nosotros " + nombre + ".\nEsperamos volver a proporcionarle nuestros servicios muy pronto...");
 
     }
 
-
-    public static void MissatgeAcomiadament(String nombre) { /**Metodo en catalan*/
+    /** Método Mensaje Despedida en catalán. */
+    public static void MissatgeAcomiadament(String nombre) {
 
         System.out.println("Moltes gràcies per haver treballat amb nosaltres " + nombre + ".\nEsperem poder tornar a proporcionar-li els nostres serveis molt aviat...");
 
     }
 
-
-    public static void MessageFarewell(String nombre) {  /**Metodo en ingles*/
+    /** Método Mensaje Despedida en inglés. */
+    public static void MessageFarewell(String nombre) {
 
         System.out.println("Thank you very much for working with us " + nombre + ".\nWe hope to provide you with our services again very soon...");
 
